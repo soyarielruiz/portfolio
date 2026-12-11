@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import type { ToggleType } from '@/data/types';
+import type { Language, ToggleType } from '@/data/types';
 import { getCvPath } from '@/data/utils';
 
-export function useActiveToggle() {
+export function useActiveToggle(lang: Language) {
   const [activeToggle, setActiveToggle] = useState<ToggleType>('all');
 
-  return { activeToggle, setActiveToggle, cvPath: getCvPath(activeToggle) };
+  return { activeToggle, setActiveToggle, cvPath: getCvPath(activeToggle, lang) };
 }

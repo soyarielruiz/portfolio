@@ -8,28 +8,29 @@ afterEach(cleanup);
 
 it('updates the timeline and CV together when a domain is selected', () => {
   render(<App />);
+  const header = within(screen.getByRole('banner'));
 
   for (const experience of experiences) {
-    expect(screen.getByRole('heading', { name: experience.company })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: experience.company.en })).toBeTruthy();
   }
   expect(screen.getByRole('button', { name: 'All' }).getAttribute('aria-pressed')).toBe('true');
-  expect(screen.getByRole('link', { name: 'Download CV' }).getAttribute('href')).toBe(getCvPath('platform'));
+  expect(header.getByRole('link', { name: 'Download CV' }).getAttribute('href')).toBe(getCvPath('platform', 'en'));
 
   fireEvent.click(screen.getByRole('button', { name: 'AI/Agentic' }));
 
   expect(screen.getByRole('heading', { name: 'Frávega Tech' })).toBeTruthy();
   expect(screen.queryByRole('heading', { name: 'Toolbox' })).toBeNull();
-  expect(screen.getByRole('link', { name: 'Download CV' }).getAttribute('href')).toBe(getCvPath('ai-agentic'));
+  expect(header.getByRole('link', { name: 'Download CV' }).getAttribute('href')).toBe(getCvPath('ai-agentic', 'en'));
   expect(screen.getByRole('button', { name: 'AI/Agentic' }).getAttribute('aria-pressed')).toBe('true');
 
   fireEvent.click(screen.getByRole('button', { name: 'All' }));
 
   for (const experience of experiences) {
-    expect(screen.getByRole('heading', { name: experience.company })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: experience.company.en })).toBeTruthy();
   }
   expect(screen.getByRole('button', { name: 'All' }).getAttribute('aria-pressed')).toBe('true');
   expect(screen.getByRole('button', { name: 'AI/Agentic' }).getAttribute('aria-pressed')).toBe('false');
-  expect(screen.getByRole('link', { name: 'Download CV' }).getAttribute('href')).toBe(getCvPath('platform'));
+  expect(header.getByRole('link', { name: 'Download CV' }).getAttribute('href')).toBe(getCvPath('platform', 'en'));
 });
 
 it('language toggle changes UI labels from EN to ES', () => {
@@ -40,7 +41,7 @@ it('language toggle changes UI labels from EN to ES', () => {
   const header = screen.getByRole('banner');
   expect(within(header).getByRole('button', { name: 'ES' }).getAttribute('aria-pressed')).toBe('true');
   expect(within(header).getByRole('link', { name: 'Descargar CV' })).toBeTruthy();
-  expect(screen.getByText('Ingeniero Senior Backend & Plataforma')).toBeTruthy();
+  expect(within(header).getByText('Ingeniero Senior Backend & Plataforma')).toBeTruthy();
   expect(screen.getByRole('button', { name: 'IA/Agéntico' })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Plataforma' })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Producto/Ecommerce' })).toBeTruthy();

@@ -1,33 +1,34 @@
 export type ToggleType = 'all' | 'platform' | 'ai-agentic' | 'product-ecommerce' | 'leadership';
 
+export type Language = 'en' | 'es';
+export type LocalizedText = Record<Language, string>;
+
 export type Experience = {
   id: string;
-  company: string;
-  role: string;
+  company: LocalizedText;
+  role: LocalizedText;
   start: string;
   end: string;
   tags: ToggleType[];
-  highlights: string[];
+  highlights: LocalizedText[];
 };
 
 export type Project = {
   slug: string;
-  title: string;
-  summary: string;
+  title: LocalizedText;
+  summary: LocalizedText;
   year: number;
-  role: string;
+  role: LocalizedText;
   stack: string[];
-  decisions: { title: string; detail: string }[];
-  metrics?: { label: string; value: string }[];
+  decisions: { title: LocalizedText; detail: LocalizedText }[];
+  metrics?: { label: LocalizedText; value: LocalizedText }[];
   diagram?: string;
   featured?: boolean;
 };
 
 export type StackGroup = {
-  domain: string;
-  items: { name: string; note?: string }[];
+  domain: LocalizedText;
+  items: { name: LocalizedText; note?: LocalizedText }[];
 };
 
-export type Language = 'en' | 'es';
-
-export type CvMapping = Record<ToggleType, string>;
+export type CvMapping = Record<ToggleType, LocalizedText>;

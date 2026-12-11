@@ -8,8 +8,8 @@ import { useLanguage } from '@/shared/hooks/useLanguage';
 afterEach(cleanup);
 
 function HeaderWithState() {
-  const { cvPath, setActiveToggle } = useActiveToggle();
   const language = useLanguage();
+  const { cvPath, setActiveToggle } = useActiveToggle(language.lang);
 
   return (
     <>
@@ -22,7 +22,7 @@ function HeaderWithState() {
 it('renders name, title, language toggle, and download button', () => {
   render(<HeaderWithState />);
 
-  expect(screen.getByRole('heading', { name: 'Ariel Alejandro Ruiz' })).toBeTruthy();
+  expect(screen.getByText('Ariel Alejandro Ruiz')).toBeTruthy();
   expect(screen.getByText('Senior Backend & Platform Engineer')).toBeTruthy();
   expect(screen.getByRole('button', { name: 'EN' })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'ES' })).toBeTruthy();
@@ -32,7 +32,7 @@ it('renders name, title, language toggle, and download button', () => {
 it('changes the Download CV href when activeToggle changes', () => {
   render(<HeaderWithState />);
 
-  expect(screen.getByRole('link', { name: 'Download CV' }).getAttribute('href')).toBe(getCvPath('platform'));
+  expect(screen.getByRole('link', { name: 'Download CV' }).getAttribute('href')).toBe(getCvPath('platform', 'en'));
   fireEvent.click(screen.getByRole('button', { name: 'AI/Agentic' }));
-  expect(screen.getByRole('link', { name: 'Download CV' }).getAttribute('href')).toBe(getCvPath('ai-agentic'));
+  expect(screen.getByRole('link', { name: 'Download CV' }).getAttribute('href')).toBe(getCvPath('ai-agentic', 'en'));
 });

@@ -1,109 +1,58 @@
-import type { StackGroup } from '@/data/types';
+import type { LocalizedText, StackGroup } from '@/data/types';
+
+const name = (text: string): { name: LocalizedText } => ({ name: { en: text, es: text } });
 
 export const stack: StackGroup[] = [
   {
-    domain: 'Languages',
+    domain: { en: 'Languages', es: 'Lenguajes' },
+    items: ['TypeScript / JavaScript (Node.js)', 'Python', 'Java', 'PHP'].map(name),
+  },
+  {
+    domain: { en: 'Backend', es: 'Backend' },
+    items: ['NestJS', 'Express', 'Django', 'Laravel', 'Spring (basic)'].map(name),
+  },
+  {
+    domain: { en: 'Data', es: 'Datos' },
     items: [
-      { name: 'TypeScript / JavaScript (Node.js)' },
-      { name: 'Python' },
-      { name: 'Java' },
-      { name: 'PHP' },
+      ...['PostgreSQL', 'MongoDB', 'Redis', 'DynamoDB', 'MySQL'].map(name),
+      { ...name('OpenSearch / Elasticsearch'), note: { en: '15M events/day', es: '15M eventos/día' } },
     ],
   },
   {
-    domain: 'Backend',
+    domain: { en: 'Infra & Cloud', es: 'Infra & Cloud' },
+    items: ['AWS Lambda', 'AWS SQS', 'AWS SNS', 'AWS S3', 'API Gateway', 'ECS / ECR', 'ElastiCache', 'Cognito', 'IAM', 'Docker', 'Kubernetes', 'Terraform', 'AWS CDK', 'ArgoCD'].map(name),
+  },
+  {
+    domain: { en: 'Observability', es: 'Observabilidad' },
+    items: ['Datadog', 'New Relic', 'Sentry', 'Kibana'].map(name),
+  },
+  {
+    domain: { en: 'Frontend', es: 'Frontend' },
+    items: ['React', 'Vite', 'Tailwind CSS', 'HTML5', 'CSS3'].map(name),
+  },
+  {
+    domain: { en: 'Messaging & Async', es: 'Mensajería & Async' },
     items: [
-      { name: 'NestJS' },
-      { name: 'Express' },
-      { name: 'Django' },
-      { name: 'Laravel' },
-      { name: 'Spring (basic)' },
+      ...['AWS SQS / SNS', 'Webhooks', 'Event-driven architecture'].map(name),
+      { ...name('Fenix'), note: { en: 'REST-based internal messaging', es: 'mensajería interna REST-based' } },
     ],
   },
   {
-    domain: 'Data',
-    items: [
-      { name: 'PostgreSQL' },
-      { name: 'MongoDB' },
-      { name: 'Redis' },
-      { name: 'DynamoDB' },
-      { name: 'MySQL' },
-      { name: 'OpenSearch / Elasticsearch', note: '15M events/day' },
-    ],
+    domain: { en: 'AI Engineering', es: 'Ingeniería de IA' },
+    items: ['GitHub Copilot', 'BMAD methodology', 'MCP servers', 'Prompt engineering'].map(name),
   },
   {
-    domain: 'Infra & Cloud',
-    items: [
-      { name: 'AWS Lambda' },
-      { name: 'AWS SQS' },
-      { name: 'AWS SNS' },
-      { name: 'AWS S3' },
-      { name: 'API Gateway' },
-      { name: 'ECS / ECR' },
-      { name: 'ElastiCache' },
-      { name: 'Cognito' },
-      { name: 'IAM' },
-      { name: 'Docker' },
-      { name: 'Kubernetes' },
-      { name: 'Terraform' },
-      { name: 'AWS CDK' },
-      { name: 'ArgoCD' },
-    ],
+    domain: { en: 'Testing', es: 'Testing' },
+    items: ['Jest', 'Mocha', 'Chai', 'Integration testing', 'E2E testing', 'Load testing'].map(name),
   },
   {
-    domain: 'Observability',
+    domain: { en: 'Product & Experimentation', es: 'Producto & Experimentación' },
     items: [
-      { name: 'Datadog' },
-      { name: 'New Relic' },
-      { name: 'Sentry' },
-      { name: 'Kibana' },
-    ],
-  },
-  {
-    domain: 'Frontend',
-    items: [
-      { name: 'React' },
-      { name: 'Vite' },
-      { name: 'Tailwind CSS' },
-      { name: 'HTML5' },
-      { name: 'CSS3' },
-    ],
-  },
-  {
-    domain: 'Messaging & Async',
-    items: [
-      { name: 'AWS SQS / SNS' },
-      { name: 'Webhooks' },
-      { name: 'Event-driven architecture' },
-      { name: 'Fenix (REST-based internal messaging)' },
-    ],
-  },
-  {
-    domain: 'AI Engineering',
-    items: [
-      { name: 'GitHub Copilot' },
-      { name: 'BMAD methodology' },
-      { name: 'MCP servers' },
-      { name: 'Prompt engineering' },
-    ],
-  },
-  {
-    domain: 'Testing',
-    items: [
-      { name: 'Jest' },
-      { name: 'Mocha' },
-      { name: 'Chai' },
-      { name: 'Integration testing' },
-      { name: 'E2E testing' },
-      { name: 'Load testing' },
-    ],
-  },
-  {
-    domain: 'Product',
-    items: [
-      { name: 'A/B testing (Split.io)' },
-      { name: 'Feature flags' },
-      { name: 'CRO concepts' },
+      { ...name('A/B testing (Split.io)'), note: { en: 'A/B testing (Split.io)', es: 'testing A/B con Split.io' } },
+      name('Feature flags'),
+      { ...name('CRO concepts'), note: { en: 'CRO concepts', es: 'conceptos de CRO' } },
+      { ...name('product metrics'), note: { en: 'product metrics', es: 'métricas de producto' } },
+      { ...name('data-informed decisions'), note: { en: 'data-informed decisions', es: 'decisiones basadas en datos' } },
     ],
   },
 ];

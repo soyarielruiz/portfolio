@@ -73,9 +73,9 @@ export function ContactForm({ lang = 'en', t = (key) => dictionary[lang][key] }:
   const errorClass = 'mt-1 text-xs text-danger';
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="mx-auto mt-10 max-w-2xl">
-      <h2 id="contact-heading" className="mb-6 text-2xl font-semibold leading-tight">{t('contact')}</h2>
-      <form noValidate onSubmit={handleSubmit(submitForm)} className="space-y-4">
+    <section id="contact" aria-labelledby="contact-heading" className="border-t border-border py-12 sm:py-16 lg:py-20">
+      <h2 id="contact-heading" className="mb-6 text-2xl font-semibold leading-tight text-foreground sm:mb-8 sm:text-3xl">{t('contact')}</h2>
+      <form noValidate onSubmit={handleSubmit(submitForm)} className="max-w-2xl space-y-4">
         <div className="space-y-1">
           <label htmlFor="contact-name" className={labelClass}>{t('contact.name')}</label>
           <input id="contact-name" autoComplete="name" aria-invalid={Boolean(errors.name)}
@@ -105,7 +105,7 @@ export function ContactForm({ lang = 'en', t = (key) => dictionary[lang][key] }:
         {submitError && <p role="alert" className="text-sm text-danger">{t('contact.error.submit')}</p>}
       </form>
       <a className="mt-4 inline-flex min-h-11 items-center text-accent underline hover:text-accent-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent" href="mailto:soyarielruiz@gmail.com">
-        {t('contact.emailFallback')}
+        {t('footer.emailFallback')}
       </a>
     </section>
   );

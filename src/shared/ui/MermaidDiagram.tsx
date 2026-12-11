@@ -4,11 +4,11 @@ const MermaidFlowchart = lazy(() =>
   import('@/shared/ui/MermaidFlowchart').then((module) => ({ default: module.MermaidFlowchart })),
 );
 
-type MermaidDiagramProps =
+type MermaidDiagramProps = { loadError?: string; renderError?: string } & (
   | { chart: string; path?: never; title: string }
-  | { chart?: never; path: string; title: string };
+  | { chart?: never; path: string; title: string });
 
-export function MermaidDiagram({ chart, path, title }: MermaidDiagramProps) {
+export function MermaidDiagram({ chart, path, title, loadError = 'Failed to load diagram.', renderError = 'Diagram could not be rendered.' }: MermaidDiagramProps) {
   const [source, setSource] = useState('');
   const [error, setError] = useState<string | null>(null);
 
@@ -35,12 +35,12 @@ export function MermaidDiagram({ chart, path, title }: MermaidDiagramProps) {
     return () => { active = false; };
   }, [chart, path]);
 
-  if (error) return <p role="alert" className="mt-4 text-sm text-danger">{error}</p>;
+  if (error) return <p role="alert" className="mt-4 text-sm text-danger" title={error}>{loadError}</p>;
   if (!source) return <div aria-busy="true" className="mt-4 min-h-8" />;
 
   return (
     <Suspense fallback={<div aria-busy="true" className="mt-4 min-h-8" />}>
-      <MermaidFlowchart chart={source} title={title} />
+      <MermaidFlowchart chart={source} title={title} renderError={renderError} />
     </Suspense>
   );
 }

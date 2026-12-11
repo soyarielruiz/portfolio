@@ -13,10 +13,10 @@ it('shows only Frávega when AI/Agentic toggle is active', () => {
 
   expect(screen.getByRole('heading', { name: 'Frávega Tech' })).toBeTruthy();
   for (const experience of experiences.filter(({ id }) => id !== 'fravega-tech')) {
-    expect(screen.queryByRole('heading', { name: experience.company })).toBeNull();
+    expect(screen.queryByRole('heading', { name: experience.company.en })).toBeNull();
   }
   expect(screen.getByText('Feb 2025 – Sep 2026')).toBeTruthy();
-  expect(screen.getByText(experiences[0].highlights[0])).toBeTruthy();
+  expect(screen.getByText(experiences[0].highlights[0].en)).toBeTruthy();
 });
 
 it.each([
@@ -28,6 +28,6 @@ it.each([
 
   const contributions = screen.getByRole('list', { name: label });
   for (const highlight of experiences[0].highlights) {
-    expect(within(contributions).getByText(highlight)).toBeTruthy();
+    expect(within(contributions).getByText(highlight[lang])).toBeTruthy();
   }
 });

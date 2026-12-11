@@ -7,21 +7,24 @@ afterEach(cleanup);
 
 describe('useActiveToggle', () => {
   it('starts on all and updates the CV path when the toggle changes', () => {
-    const { result } = renderHook(() => useActiveToggle());
+    const { result, rerender } = renderHook(({ lang }: { lang: 'en' | 'es' }) => useActiveToggle(lang), { initialProps: { lang: 'en' } });
 
     expect(result.current.activeToggle).toBe('all');
-    expect(result.current.cvPath).toBe(getCvPath('platform'));
+    expect(result.current.cvPath).toBe(getCvPath('platform', 'en'));
 
     act(() => result.current.setActiveToggle('ai-agentic'));
     expect(result.current.activeToggle).toBe('ai-agentic');
-    expect(result.current.cvPath).toBe(getCvPath('ai-agentic'));
+    expect(result.current.cvPath).toBe(getCvPath('ai-agentic', 'en'));
+    rerender({ lang: 'es' });
+    expect(result.current.cvPath).toBe(getCvPath('ai-agentic', 'es'));
+    rerender({ lang: 'en' });
 
     act(() => result.current.setActiveToggle('leadership'));
     expect(result.current.activeToggle).toBe('leadership');
-    expect(result.current.cvPath).toBe(getCvPath('leadership'));
+    expect(result.current.cvPath).toBe(getCvPath('leadership', 'en'));
 
     act(() => result.current.setActiveToggle('all'));
     expect(result.current.activeToggle).toBe('all');
-    expect(result.current.cvPath).toBe(getCvPath('platform'));
+    expect(result.current.cvPath).toBe(getCvPath('platform', 'en'));
   });
 });

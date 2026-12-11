@@ -21,7 +21,7 @@ for (const width of [375, 768, 1280]) {
       expect(box.height).toBeGreaterThanOrEqual(44);
     }
 
-    const cv = page.getByRole('link', { name: 'Download CV' });
+    const cv = page.getByRole('main').getByRole('link', { name: 'Download CV' });
     const box = await cv.boundingBox();
     expect(box).not.toBeNull();
     if (!box) throw new Error('CV link is not visible');
@@ -32,7 +32,7 @@ for (const width of [375, 768, 1280]) {
 
 test('serves the CV for the selected domain', async ({ page, request }) => {
   await page.goto('/');
-  const cv = page.getByRole('link', { name: 'Download CV' });
+  const cv = page.getByRole('main').getByRole('link', { name: 'Download CV' });
   const platformPath = await cv.getAttribute('href');
   expect(platformPath).toBeTruthy();
   if (!platformPath) throw new Error('Platform CV link is missing');
@@ -46,4 +46,11 @@ test('serves the CV for the selected domain', async ({ page, request }) => {
   expect((await request.get(new URL(aiPath, page.url()).href)).ok()).toBe(true);
   await expect(page.getByRole('heading', { name: 'Frávega Tech' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Toolbox' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'ES', exact: true }).click();
+  const spanishPath = await page.getByRole('main').getByRole('link', { name: 'Descargar CV' }).getAttribute('href');
+  expect(spanishPath).toBeTruthy();
+  if (!spanishPath) throw new Error('Spanish CV link is missing');
+  expect(spanishPath).toContain('CV_Ariel_Ruiz_Infra.pdf');
+  expect((await request.get(new URL(spanishPath, page.url()).href)).ok()).toBe(true);
+  await expect(page.getByRole('heading', { name: 'Plataforma de Analítica Serverless' })).toBeVisible();
 });

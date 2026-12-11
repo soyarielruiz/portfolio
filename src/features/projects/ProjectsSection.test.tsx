@@ -18,5 +18,5 @@ it('expands a decision detail when selected', () => {
   render(<ProjectsSection />);
 
   fireEvent.click(screen.getByRole('button', { name: 'Async fan-out via SQS' }));
-  expect(screen.getByText(/Decoupled ingestion from processing; enabled independent scaling and retry semantics/)).toBeTruthy();
+  expect(screen.getByText('Decoupled ingestion from processing via SQS, sustaining 15M newsletter events/day with retry semantics.')).toBeTruthy();
 });

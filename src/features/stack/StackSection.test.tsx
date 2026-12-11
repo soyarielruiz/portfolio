@@ -17,7 +17,7 @@ it('renders all ten domain groups with their correct names', () => {
     'Messaging & Async',
     'AI Engineering',
     'Testing',
-    'Product',
+    'Product & Experimentation',
   ]) {
     expect(screen.getByRole('heading', { name: domain })).toBeTruthy();
   }

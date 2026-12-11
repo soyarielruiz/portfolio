@@ -28,3 +28,14 @@ it('renders the public Mermaid diagram source through its path', async () => {
   });
   expect(screen.getByText('OpenSearch')).toBeTruthy();
 });
+
+it('shows the localized loading error when the diagram cannot be fetched', async () => {
+  vi.stubGlobal('fetch', vi.fn<typeof fetch>().mockResolvedValue(new Response('', { status: 404 })));
+  render(<MermaidDiagram path="/missing.mmd" title="Test" loadError="No se pudo cargar el diagrama." />);
+  expect((await screen.findByRole('alert')).textContent).toBe('No se pudo cargar el diagrama.');
+});
+
+it('shows the localized rendering error when the diagram is invalid', async () => {
+  render(<MermaidDiagram chart="invalid" title="Test" renderError="El diagrama no se pudo renderizar." />);
+  expect((await screen.findByRole('alert')).textContent).toBe('El diagrama no se pudo renderizar.');
+});

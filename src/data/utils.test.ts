@@ -19,14 +19,14 @@ describe('filterByToggle', () => {
     ['leadership', ['Frávega Tech', 'Toolbox', 'Eventbrite', 'Mercado Libre', 'Alkemy']],
     ['product-ecommerce', ['Toolbox', 'Eventbrite', 'Mercado Libre', 'VN Studios', 'Easytech']],
   ] satisfies [ToggleType, string[]][])('returns all experiences tagged %s', (toggle, companies) => {
-    expect(filterByToggle(experiences, toggle).map((experience) => experience.company)).toEqual(companies);
+    expect(filterByToggle(experiences, toggle).map((experience) => experience.company.en)).toEqual(companies);
   });
 
   it('returns an empty array when no experiences match', () => {
     const input: Experience[] = [{
       id: 'test',
-      company: 'Test',
-      role: 'Test',
+      company: { en: 'Test', es: 'Test' },
+      role: { en: 'Test', es: 'Test' },
       start: 'Jan 2020',
       end: 'Feb 2020',
       tags: ['platform'],
@@ -38,23 +38,28 @@ describe('filterByToggle', () => {
 });
 
 describe('getCvPath', () => {
-  it("getCvPath with 'all' returns the Platform CV", () => {
-    expect(getCvPath('all')).toBe(`${import.meta.env.BASE_URL}CV_Ariel_Ruiz_Infra.pdf`);
+  it.each([
+    ['all', 'en', 'Ruiz_Ariel_Software_Engineer_ats.pdf'],
+    ['platform', 'en', 'Ruiz_Ariel_Software_Engineer_ats.pdf'],
+    ['platform', 'es', 'CV_Ariel_Ruiz_Infra.pdf'],
+    ['product-ecommerce', 'en', 'Ariel_Ruiz_SSE_Ecommerce.pdf'],
+    ['ai-agentic', 'en', 'Ariel_Ruiz_Resume_SE.pdf'],
+    ['leadership', 'en', 'Ariel_Ruiz_SSE_Product.pdf'],
+    ['all', 'es', 'CV_Ariel_Ruiz_Infra.pdf'],
+    ['product-ecommerce', 'es', 'CV_Ariel_Ruiz_Infra.pdf'],
+    ['ai-agentic', 'es', 'CV_Ariel_Ruiz_Infra.pdf'],
+    ['leadership', 'es', 'CV_Ariel_Ruiz_Infra.pdf'],
+  ] as const)('resolves %s and %s against the configured base', (toggle, lang, filename) => {
+    expect(getCvPath(toggle, lang)).toBe(`${import.meta.env.BASE_URL}${filename}`);
   });
 
   it.each([
-    ['platform', 'CV_Ariel_Ruiz_Infra.pdf'],
-    ['product-ecommerce', 'Ariel_Ruiz_SSE_Ecommerce.pdf'],
-    ['ai-agentic', 'Ariel_Ruiz_Resume_SE.pdf'],
-    ['leadership', 'Ariel_Ruiz_SSE_Product.pdf'],
-  ] satisfies [ToggleType, string][])('resolves %s against the configured base', (toggle, filename) => {
-    expect(getCvPath(toggle)).toBe(`${import.meta.env.BASE_URL}${filename}`);
-  });
-
-  it.each(['all', 'platform', 'product-ecommerce', 'ai-agentic', 'leadership'] as const)(
-    'points to an existing public CV for %s',
-    (toggle) => {
-      const filename = getCvPath(toggle).slice(import.meta.env.BASE_URL.length);
+    ['all', 'en'], ['platform', 'en'], ['product-ecommerce', 'en'], ['ai-agentic', 'en'], ['leadership', 'en'],
+    ['all', 'es'], ['platform', 'es'], ['product-ecommerce', 'es'], ['ai-agentic', 'es'], ['leadership', 'es'],
+  ] as const)(
+    'points to an existing public CV for %s and %s',
+    (toggle, lang) => {
+      const filename = getCvPath(toggle, lang).slice(import.meta.env.BASE_URL.length);
       expect(existsSync(resolve('public', filename))).toBe(true);
     },
   );
@@ -72,7 +77,7 @@ describe('formatDateRange', () => {
 
 describe('getStackByDomain', () => {
   it('returns groups ordered by domain priority', () => {
-    expect(getStackByDomain(stack).map(({ domain }) => domain)).toEqual([
+    expect(getStackByDomain(stack).map(({ domain }) => domain.en)).toEqual([
       'Languages',
       'Backend',
       'Data',
@@ -82,7 +87,7 @@ describe('getStackByDomain', () => {
       'Messaging & Async',
       'AI Engineering',
       'Testing',
-      'Product',
+      'Product & Experimentation',
     ]);
   });
 });
@@ -96,7 +101,7 @@ describe('project lookups', () => {
   });
 
   it('getProjectBySlug returns the correct project or undefined', () => {
-    expect(getProjectBySlug(projects, 'fravega-ai-platform')?.title).toBe('AI-Assisted Engineering Platform');
+    expect(getProjectBySlug(projects, 'fravega-ai-platform')?.title.en).toBe('AI-Assisted Engineering Platform');
     expect(getProjectBySlug(projects, 'unknown-project')).toBeUndefined();
   });
 });

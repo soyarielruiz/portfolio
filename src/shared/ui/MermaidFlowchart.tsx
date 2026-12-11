@@ -1,9 +1,15 @@
 import { useId } from 'react';
 import { getMermaidPositions, parseMermaidFlowchart } from '@/shared/utils/parseMermaidFlowchart';
 
-export function MermaidFlowchart({ chart, title }: { chart: string; title: string }) {
+export function MermaidFlowchart({ chart, title, renderError }: { chart: string; title: string; renderError: string }) {
   const id = useId().replaceAll(':', '');
-  const data = parseMermaidFlowchart(chart);
+  let data;
+  try {
+    data = parseMermaidFlowchart(chart);
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    return <p role="alert" title={reason} className="mt-4 text-sm text-danger">{renderError}</p>;
+  }
   const { nodes, edges, styles } = data;
   const { positions, levels } = getMermaidPositions(data);
   const width = Math.max(300, ...[...levels.values()].map((level) => level.length * 300));

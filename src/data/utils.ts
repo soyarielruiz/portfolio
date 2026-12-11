@@ -1,11 +1,11 @@
 import type { CvMapping, Experience, Language, Project, StackGroup, ToggleType } from '@/data/types';
 
 const cvFiles: CvMapping = {
-  all: 'CV_Ariel_Ruiz_Infra.pdf',
-  platform: 'CV_Ariel_Ruiz_Infra.pdf',
-  'product-ecommerce': 'Ariel_Ruiz_SSE_Ecommerce.pdf',
-  'ai-agentic': 'Ariel_Ruiz_Resume_SE.pdf',
-  leadership: 'Ariel_Ruiz_SSE_Product.pdf',
+  all: { en: 'Ruiz_Ariel_Software_Engineer_ats.pdf', es: 'CV_Ariel_Ruiz_Infra.pdf' },
+  platform: { en: 'Ruiz_Ariel_Software_Engineer_ats.pdf', es: 'CV_Ariel_Ruiz_Infra.pdf' },
+  'product-ecommerce': { en: 'Ariel_Ruiz_SSE_Ecommerce.pdf', es: 'CV_Ariel_Ruiz_Infra.pdf' },
+  'ai-agentic': { en: 'Ariel_Ruiz_Resume_SE.pdf', es: 'CV_Ariel_Ruiz_Infra.pdf' },
+  leadership: { en: 'Ariel_Ruiz_SSE_Product.pdf', es: 'CV_Ariel_Ruiz_Infra.pdf' },
 };
 
 export function filterByToggle(experiences: Experience[], toggle: ToggleType): Experience[] {
@@ -13,8 +13,8 @@ export function filterByToggle(experiences: Experience[], toggle: ToggleType): E
   return experiences.filter((experience) => experience.tags.includes(toggle));
 }
 
-export function getCvPath(toggle: ToggleType): string {
-  return `${import.meta.env.BASE_URL}${cvFiles[toggle]}`;
+export function getCvPath(toggle: ToggleType, lang: Language): string {
+  return `${import.meta.env.BASE_URL}${cvFiles[toggle][lang]}`;
 }
 
 export function formatDateRange(start: string, end: string, lang: Language): string {
@@ -32,7 +32,7 @@ const domainPriority = [
   'Messaging & Async',
   'AI Engineering',
   'Testing',
-  'Product',
+  'Product & Experimentation',
 ];
 
 export function getStackByDomain(groups: StackGroup[]): StackGroup[] {
@@ -40,7 +40,7 @@ export function getStackByDomain(groups: StackGroup[]): StackGroup[] {
     const index = domainPriority.indexOf(domain);
     return index === -1 ? domainPriority.length : index;
   };
-  return [...groups].sort((first, second) => priority(first.domain) - priority(second.domain));
+  return [...groups].sort((first, second) => priority(first.domain.en) - priority(second.domain.en));
 }
 
 export function getFeaturedProjects(projects: Project[]): Project[] {

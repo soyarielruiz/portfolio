@@ -40,6 +40,13 @@ it('updates an existing validation error when the language changes', async () =>
   expect(screen.getByText('Por favor, ingresá un email válido.')).toBeTruthy();
 });
 
+it('shows the approved Spanish error for a name shorter than two characters', async () => {
+  render(<ContactForm lang="es" />);
+  fireEvent.change(screen.getByLabelText('Nombre'), { target: { value: 'A' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Enviar mensaje' }));
+  expect(await screen.findByText('El nombre debe tener al menos 2 caracteres.')).toBeTruthy();
+});
+
 it('ContactForm POSTs to web3forms endpoint on valid submit and shows success', async () => {
   const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ success: true }) });
   vi.stubGlobal('fetch', fetchMock);

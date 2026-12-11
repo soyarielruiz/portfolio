@@ -6,8 +6,8 @@ import { useLanguage } from '@/shared/hooks/useLanguage';
 afterEach(cleanup);
 
 function LanguageToggleWithState() {
-  const { lang, setLang } = useLanguage();
-  return <LanguageToggle lang={lang} setLang={setLang} />;
+  const { lang, setLang, t } = useLanguage();
+  return <LanguageToggle lang={lang} setLang={setLang} t={t} />;
 }
 
 it('switches the active language between EN and ES', () => {

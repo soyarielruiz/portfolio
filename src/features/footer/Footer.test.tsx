@@ -4,7 +4,7 @@ import { Footer } from '@/features/footer/Footer';
 
 afterEach(cleanup);
 
-it('renders all external contact links', () => {
+it('Footer renders all links (Email, LinkedIn, GitHub)', () => {
   render(<Footer />);
 
   expect(screen.getByRole('link', { name: 'Email' }).getAttribute('href')).toBe('mailto:soyarielruiz@gmail.com');

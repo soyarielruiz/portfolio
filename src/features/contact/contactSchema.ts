@@ -1,13 +1,10 @@
 import { z } from 'zod';
-import type { Language } from '@/data/types';
 
-export function createContactSchema(lang: Language) {
+export function createContactSchema() {
   return z.object({
-    name: z.string().trim().min(2, 'Name must be at least 2 characters.'),
-    email: z.string().trim().email(
-      lang === 'es' ? 'Ese email no parece válido.' : "That email doesn't look right.",
-    ),
-    message: z.string().trim().min(10, 'Message must be at least 10 characters.'),
+    name: z.string().trim().min(1, 'contact.error.required').min(2, 'contact.error.nameMin'),
+    email: z.string().trim().min(1, 'contact.error.required').email('contact.error.email'),
+    message: z.string().trim().min(1, 'contact.error.required').min(10, 'contact.error.messageMin'),
   });
 }
 

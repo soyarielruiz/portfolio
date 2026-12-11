@@ -1,14 +1,15 @@
-import { dictionary } from '@/data/i18n';
 import ToggleButton from '@/shared/ui/ToggleButton';
 import type { Language } from '@/data/types';
+import type { useLanguage } from '@/shared/hooks/useLanguage';
 import type { Dispatch, SetStateAction } from 'react';
 
 type LanguageToggleProps = {
   lang: Language;
   setLang: Dispatch<SetStateAction<Language>>;
+  t: ReturnType<typeof useLanguage>['t'];
 };
 
-export function LanguageToggle({ lang, setLang }: LanguageToggleProps) {
+export function LanguageToggle({ lang, setLang, t }: LanguageToggleProps) {
   return (
     <div className="flex gap-2">
       {(['en', 'es'] as const).map((language) => (
@@ -18,7 +19,7 @@ export function LanguageToggle({ lang, setLang }: LanguageToggleProps) {
           onClick={() => setLang(language)}
           lang={language}
         >
-          {dictionary[lang][`language.${language}`]}
+          {t(`language.${language}`)}
         </ToggleButton>
       ))}
     </div>

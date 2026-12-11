@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { createContactSchema } from '@/features/contact/contactSchema';
 
 it('accepts a valid contact submission', () => {
-  expect(createContactSchema('en').safeParse({
+  expect(createContactSchema().safeParse({
     name: 'Ariel Ruiz',
     email: 'ariel@example.com',
     message: 'I would like to discuss a project.',
@@ -10,7 +10,7 @@ it('accepts a valid contact submission', () => {
 });
 
 it('rejects short names and messages and invalid email addresses', () => {
-  const result = createContactSchema('en').safeParse({
+  const result = createContactSchema().safeParse({
     name: 'A',
     email: 'not-an-email',
     message: 'Too short',

@@ -1,15 +1,19 @@
-export function Footer() {
+import { dictionary } from '@/data/i18n';
+import type { useLanguage } from '@/shared/hooks/useLanguage';
+
+type FooterProps = { t?: ReturnType<typeof useLanguage>['t'] };
+
+export function Footer({ t = (key) => dictionary.en[key] }: FooterProps) {
+  const linkClass = 'inline-flex min-h-11 items-center text-accent underline hover:text-accent-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent';
   return (
-    <footer className="mt-10 border-t border-border">
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 px-4 py-6 text-sm text-foreground-muted sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
-        <p>© 2026 Ariel Ruiz</p>
-        <nav aria-label="Contact links" className="flex flex-wrap gap-x-4 gap-y-2">
-          <a className="inline-flex min-h-11 items-center underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent" href="mailto:soyarielruiz@gmail.com">Email</a>
-          <a className="inline-flex min-h-11 items-center underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent" href="https://linkedin.com/in/ariel-ruiz">LinkedIn</a>
-          <a className="inline-flex min-h-11 items-center underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent" href="https://github.com/soyarielruiz">GitHub</a>
-        </nav>
-        <p>Built with Vite + React + Tailwind</p>
-      </div>
+    <footer className="mt-10 border-t border-border px-4 py-8 text-center text-sm text-foreground-muted">
+      <p>{t('footer.copyright')}</p>
+      <nav aria-label={t('contact')} className="flex flex-wrap justify-center gap-4">
+        <a className={linkClass} href="mailto:soyarielruiz@gmail.com">{t('footer.links.email')}</a>
+        <a className={linkClass} href="https://linkedin.com/in/ariel-ruiz">{t('footer.links.linkedin')}</a>
+        <a className={linkClass} href="https://github.com/soyarielruiz">{t('footer.links.github')}</a>
+      </nav>
+      <p>{t('footer.builtWith')}</p>
     </footer>
   );
 }

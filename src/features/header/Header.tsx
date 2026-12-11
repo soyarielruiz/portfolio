@@ -15,7 +15,7 @@ export function Header({ cvPath, lang, setLang, t }: HeaderProps) {
           <p className="mt-1 text-sm text-foreground-muted">{t('hero.subtitle')}</p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <LanguageToggle lang={lang} setLang={setLang} />
+          <LanguageToggle lang={lang} setLang={setLang} t={t} />
           <Button
             href={cvPath}
             download

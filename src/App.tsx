@@ -20,11 +20,11 @@ export function App() {
           <ToggleBar activeToggle={activeToggle} setActiveToggle={setActiveToggle} t={language.t} />
           <ExperienceTimeline activeToggle={activeToggle} lang={language.lang} t={language.t} />
         </div>
-        <StackSection />
-        <ProjectsSection />
-        <ContactForm lang={language.lang} />
+        <StackSection t={language.t} />
+        <ProjectsSection t={language.t} />
+        <ContactForm lang={language.lang} t={language.t} />
       </main>
-      <Footer />
+      <Footer t={language.t} />
     </div>
   );
 }

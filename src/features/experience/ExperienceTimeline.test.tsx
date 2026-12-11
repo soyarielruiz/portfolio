@@ -1,0 +1,20 @@
+import { cleanup, render, screen } from '@testing-library/react';
+import { afterEach, expect, it } from 'vitest';
+import { experiences } from '@/data/experience';
+import { dictionary } from '@/data/i18n';
+import { ExperienceTimeline } from '@/features/experience/ExperienceTimeline';
+import type { TranslationKey } from '@/data/i18n';
+
+afterEach(cleanup);
+
+it('shows only Frávega when AI/Agentic toggle is active', () => {
+  const t = (key: TranslationKey) => dictionary.en[key];
+  render(<ExperienceTimeline activeToggle="ai-agentic" lang="en" t={t} />);
+
+  expect(screen.getByRole('heading', { name: 'Frávega Tech' })).toBeTruthy();
+  for (const experience of experiences.filter(({ id }) => id !== 'fravega-tech')) {
+    expect(screen.queryByRole('heading', { name: experience.company })).toBeNull();
+  }
+  expect(screen.getByText('Feb 2025 – Sep 2026')).toBeTruthy();
+  expect(screen.getByText(experiences[0].highlights[0])).toBeTruthy();
+});

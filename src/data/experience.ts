@@ -1,0 +1,92 @@
+import type { Experience } from '@/data/types';
+
+export const experiences: Experience[] = [
+  {
+    id: 'fravega-tech',
+    company: 'Frávega Tech',
+    role: 'Software Engineer (Backend/Platform)',
+    start: 'Feb 2025',
+    end: 'Sep 2026',
+    tags: ['platform', 'ai-agentic', 'leadership'],
+    highlights: [
+      'Reduced 25-point sprint scope to <1 week via Copilot+BMAD+MCP server',
+      'Cut production incidents from 1-2/day to 1-2/month',
+      'Reduced dispatch ops from 2x8h shifts to 2h total',
+    ],
+  },
+  {
+    id: 'toolbox',
+    company: 'Toolbox',
+    role: 'Software Engineer',
+    start: 'Jun 2023',
+    end: 'Jan 2025',
+    tags: ['product-ecommerce', 'platform', 'leadership'],
+    highlights: [
+      'Scaled payment integrations from 0 to 4 production clients (Universal+)',
+      'Reduced payment failures by ~40% via incident documentation and runbooks',
+      'Led technical agreements with team, PO and client to unblock features in a 3-dev squad', // ← reemplaza el de onboarding
+    ],
+  },
+  {
+    id: 'eventbrite',
+    company: 'Eventbrite',
+    role: 'Software Engineer',
+    start: 'Aug 2021',
+    end: 'Jun 2023',
+    tags: ['platform', 'product-ecommerce', 'leadership'],
+    highlights: [
+      'Built AWS serverless analytics platform processing 15M newsletters/day',
+      'Scaled team from 1 to 4 engineers, tripling throughput via ADRs',
+      'Ran A/B tests with Split.io for Canada vs. global email strategies',
+    ],
+  },
+  {
+    id: 'mercado-libre',
+    company: 'Mercado Libre',
+    role: 'Backend Developer',
+    start: 'Nov 2019',
+    end: 'Jul 2021',
+    tags: ['platform', 'product-ecommerce', 'leadership'],
+    highlights: [
+      'Led checkout redesign serving 3.6K+ req/s across 4 LATAM markets',
+      'Saved ~$1M USD/week by reducing error telemetry from 2.5PB to 0.4GB',
+      'Migrated services with Terraform IaC, defining ownership and contracts',
+    ],
+  },
+  {
+    id: 'alkemy',
+    company: 'Alkemy',
+    role: 'IT Mentor (Node.js) / Scrum Master',
+    start: 'Apr 2022',
+    end: 'Oct 2022',
+    tags: ['leadership'],
+    highlights: ['Mentored groups of up to 8 students; reviewed PRs as Scrum Master'],
+  },
+  {
+    id: 'vn-studios',
+    company: 'VN Studios',
+    role: 'Developer (Ecommerce)',
+    start: 'Jul 2018',
+    end: 'May 2019',
+    tags: ['product-ecommerce'],
+    highlights: ['Administered Halsbrook Magento store; integrated NetSuite via AWS SQS'],
+  },
+  {
+    id: 'easytech',
+    company: 'Easytech',
+    role: 'Software Developer',
+    start: 'Oct 2015',
+    end: 'Jul 2018',
+    tags: ['product-ecommerce'],
+    highlights: ['Developed custom Drupal modules for enterprise clients'],
+  },
+  {
+    id: 'facultad-de-ingenieria-uba',
+    company: 'Facultad de Ingeniería UBA',
+    role: 'IT Technician',
+    start: 'Apr 2013',
+    end: 'Jul 2018',
+    tags: ['platform'],
+    highlights: ['5+ years supporting systems and users in a public institution'],
+  },
+];

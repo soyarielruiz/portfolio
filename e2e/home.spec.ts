@@ -6,3 +6,44 @@ test('shows the homepage header and footer', async ({ page }) => {
   await expect(page.getByRole('banner')).toBeVisible();
   await expect(page.getByRole('contentinfo')).toBeVisible();
 });
+
+for (const width of [375, 768, 1280]) {
+  test(`keeps controls usable and avoids horizontal overflow at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    for (const control of await page.getByRole('button').all()) {
+      const box = await control.boundingBox();
+      expect(box).not.toBeNull();
+      if (!box) throw new Error('Control is not visible');
+      expect(box.width).toBeGreaterThanOrEqual(44);
+      expect(box.height).toBeGreaterThanOrEqual(44);
+    }
+
+    const cv = page.getByRole('link', { name: 'Download CV' });
+    const box = await cv.boundingBox();
+    expect(box).not.toBeNull();
+    if (!box) throw new Error('CV link is not visible');
+    expect(box.width).toBeGreaterThanOrEqual(44);
+    expect(box.height).toBeGreaterThanOrEqual(44);
+  });
+}
+
+test('serves the CV for the selected domain', async ({ page, request }) => {
+  await page.goto('/');
+  const cv = page.getByRole('link', { name: 'Download CV' });
+  const platformPath = await cv.getAttribute('href');
+  expect(platformPath).toBeTruthy();
+  if (!platformPath) throw new Error('Platform CV link is missing');
+  expect((await request.get(new URL(platformPath, page.url()).href)).ok()).toBe(true);
+
+  await page.getByRole('button', { name: 'AI/Agentic' }).click();
+  const aiPath = await cv.getAttribute('href');
+  expect(aiPath).toBeTruthy();
+  expect(aiPath).not.toBe(platformPath);
+  if (!aiPath) throw new Error('AI CV link is missing');
+  expect((await request.get(new URL(aiPath, page.url()).href)).ok()).toBe(true);
+  await expect(page.getByRole('heading', { name: 'Frávega Tech' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Toolbox' })).toHaveCount(0);
+});

@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg: #0a0a0a;
+  --bg-subtle: #121212;
+  --border: #262626;
+  --text: #e5e5e5;
+  --text-muted: #a3a3a3;
+  --accent: #22c55e;
+  --accent-muted: #16a34a;
+  --danger: #ef4444;
+}
+
+body {
+  @apply bg-background font-sans text-foreground;
+  line-height: 1.6;
+}

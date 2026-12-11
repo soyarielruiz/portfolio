@@ -9,14 +9,20 @@ type HeaderProps = ReturnType<typeof useLanguage> & {
 export function Header({ cvPath, lang, setLang, t }: HeaderProps) {
   return (
     <header className="border-b border-border">
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-8 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-6 md:flex-row md:items-center md:justify-between md:px-8 md:py-8">
         <div>
-          <h1 className="text-3xl font-semibold leading-tight">{t('hero.title')}</h1>
-          <p className="mt-2 text-base text-foreground-muted">{t('hero.subtitle')}</p>
+          <h1 className="text-2xl font-semibold leading-tight text-foreground md:text-3xl">{t('hero.title')}</h1>
+          <p className="mt-1 text-sm text-foreground-muted">{t('hero.subtitle')}</p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <LanguageToggle lang={lang} setLang={setLang} />
-          <Button href={cvPath} download>{t('download.cv')}</Button>
+          <Button
+            href={cvPath}
+            download
+            className="!rounded-md !bg-accent !font-medium !text-black hover:!bg-accent-muted"
+          >
+            {t('download.cv')}
+          </Button>
         </div>
       </div>
     </header>

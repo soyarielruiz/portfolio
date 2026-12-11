@@ -19,6 +19,16 @@ function HeaderWithState() {
   );
 }
 
+it('renders name, title, language toggle, and download button', () => {
+  render(<HeaderWithState />);
+
+  expect(screen.getByRole('heading', { name: 'Ariel Alejandro Ruiz' })).toBeTruthy();
+  expect(screen.getByText('Senior Backend & Platform Engineer')).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'EN' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'ES' })).toBeTruthy();
+  expect(screen.getByRole('link', { name: 'Download CV' }).hasAttribute('download')).toBe(true);
+});
+
 it('changes the Download CV href when activeToggle changes', () => {
   render(<HeaderWithState />);
 

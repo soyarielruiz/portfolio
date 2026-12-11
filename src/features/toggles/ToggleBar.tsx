@@ -11,12 +11,17 @@ const toggles: ToggleType[] = ['all', 'platform', 'ai-agentic', 'product-ecommer
 
 export function ToggleBar({ activeToggle, setActiveToggle, t }: ToggleBarProps) {
   return (
-    <div className="flex flex-wrap gap-2 self-start">
+    <div className="flex w-full min-w-0 gap-2 overflow-x-auto px-1 py-2 md:flex-wrap">
       {toggles.map((toggle) => (
         <ToggleButton
           key={toggle}
           isActive={activeToggle === toggle}
           onClick={() => setActiveToggle(toggle)}
+          className={`shrink-0 !rounded-md !px-3 !font-medium ${
+            activeToggle === toggle
+              ? '!text-black'
+              : '!text-foreground-muted hover:!text-foreground'
+          }`}
         >
           <ToggleLabel toggle={toggle} t={t} />
         </ToggleButton>

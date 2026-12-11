@@ -25,3 +25,16 @@ it('shows All first and selects it when clicked', () => {
   fireEvent.click(all);
   expect(setActiveToggle).toHaveBeenCalledWith('all');
 });
+
+it('marks only the active toggle as pressed', () => {
+  const setActiveToggle = vi.fn();
+  const t = (key: TranslationKey) => dictionary.en[key];
+  const { rerender } = render(<ToggleBar activeToggle="platform" setActiveToggle={setActiveToggle} t={t} />);
+
+  expect(screen.getByRole('button', { name: 'Platform' }).getAttribute('aria-pressed')).toBe('true');
+  expect(screen.getByRole('button', { name: 'AI/Agentic' }).getAttribute('aria-pressed')).toBe('false');
+
+  rerender(<ToggleBar activeToggle="ai-agentic" setActiveToggle={setActiveToggle} t={t} />);
+  expect(screen.getByRole('button', { name: 'Platform' }).getAttribute('aria-pressed')).toBe('false');
+  expect(screen.getByRole('button', { name: 'AI/Agentic' }).getAttribute('aria-pressed')).toBe('true');
+});

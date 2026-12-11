@@ -2,8 +2,10 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { experiences } from '@/data/experience';
+import { projects } from '@/data/projects';
+import { stack } from '@/data/stack';
 import type { Experience, ToggleType } from '@/data/types';
-import { filterByToggle, formatDateRange, getCvPath } from '@/data/utils';
+import { filterByToggle, formatDateRange, getCvPath, getFeaturedProjects, getProjectBySlug, getStackByDomain } from '@/data/utils';
 
 describe('filterByToggle', () => {
   it("filterByToggle with 'all' returns all experiences", () => {
@@ -65,5 +67,36 @@ describe('formatDateRange', () => {
 
   it('preserves different provided dates', () => {
     expect(formatDateRange('Jun 2023', 'Jan 2025', 'en')).toBe('Jun 2023 – Jan 2025');
+  });
+});
+
+describe('getStackByDomain', () => {
+  it('returns groups ordered by domain priority', () => {
+    expect(getStackByDomain(stack).map(({ domain }) => domain)).toEqual([
+      'Languages',
+      'Backend',
+      'Data',
+      'Infra & Cloud',
+      'Observability',
+      'Frontend',
+      'Messaging & Async',
+      'AI Engineering',
+      'Testing',
+      'Product',
+    ]);
+  });
+});
+
+describe('project lookups', () => {
+  it('getFeaturedProjects returns only projects with featured=true, max 3', () => {
+    expect(getFeaturedProjects(projects)).toHaveLength(3);
+    expect(getFeaturedProjects(projects).every(({ featured }) => featured)).toBe(true);
+    expect(getFeaturedProjects([...projects, { ...projects[0], slug: 'fourth-featured' }])).toHaveLength(3);
+    expect(getFeaturedProjects([...projects, { ...projects[0], slug: 'not-featured', featured: false }])).toHaveLength(3);
+  });
+
+  it('getProjectBySlug returns the correct project or undefined', () => {
+    expect(getProjectBySlug(projects, 'fravega-ai-platform')?.title).toBe('AI-Assisted Engineering Platform');
+    expect(getProjectBySlug(projects, 'unknown-project')).toBeUndefined();
   });
 });

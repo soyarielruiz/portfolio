@@ -19,6 +19,7 @@ export type Project = {
   stack: string[];
   decisions: { title: string; detail: string }[];
   metrics?: { label: string; value: string }[];
+  diagram?: string;
   featured?: boolean;
 };
 

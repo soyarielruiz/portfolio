@@ -1,0 +1,17 @@
+flowchart TD
+  Sparkpost[/Sparkpost Webhook/] --> Orchestrator[Lambda Orchestrator]
+  Orchestrator --> Queue[(SQS)]
+  Queue --> Processor[Lambda OLAP<br/>CTR generation]
+  Processor --> Archive[Firehose / S3]
+  Processor --> Dedup[(Redis<br/>Deduplication)]
+  Processor --> Partial[(Redis<br/>Partial metrics)]
+  Partial --> Cron[Cron Lambda]
+  Cron --> Search[(OpenSearch)]
+  Search --> Dashboard[Dashboard]
+  classDef external fill:#121212,stroke:#22c55e,color:#e5e5e5
+  classDef service fill:#121212,stroke:#16a34a,color:#e5e5e5
+  classDef data fill:#0a0a0a,stroke:#a3a3a3,color:#e5e5e5
+  class Sparkpost external
+  class Orchestrator,Processor,Cron service
+  class Queue,Archive,Dedup,Partial,Search data
+  class Dashboard service

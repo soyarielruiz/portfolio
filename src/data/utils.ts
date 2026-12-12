@@ -4,7 +4,7 @@ const cvFiles: CvMapping = {
   all: { en: '/Ruiz_Ariel_Software_Engineer_ats.pdf', es: '/CV_Ariel_Ruiz_Infra.pdf' },
   platform: { en: '/Ariel_Ruiz_Resume_Infra_EN.pdf', es: '/CV_Ariel_Ruiz_Infra.pdf' },
   'ai-agentic': { en: '/Ariel_Ruiz_Resume_SE.pdf', es: '/Ariel_Ruiz_CV_BE_ES.pdf' },
-  'product-ecommerce': { en: '/Ariel_Ruiz_SSE_Ecommerce.pdf', es: '/Ariel_Ruiz_CV_BE_ES.pdf' },
+  'product-ecommerce': { en: '/Ariel_Ruiz_SSE_Ecommerce.pdf', es: '/Ariel_Ruiz_CV_Ecomm_ES.pdf' },
   leadership: { en: '/Ariel_Ruiz_SSE_Product.pdf', es: '/Ariel_Ruiz_CV_Prod_ES.pdf' },
 };
 

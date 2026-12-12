@@ -46,7 +46,7 @@ describe('getCvPath', () => {
     ['ai-agentic', 'en', '/Ariel_Ruiz_Resume_SE.pdf'],
     ['leadership', 'en', '/Ariel_Ruiz_SSE_Product.pdf'],
     ['all', 'es', '/CV_Ariel_Ruiz_Infra.pdf'],
-    ['product-ecommerce', 'es', '/Ariel_Ruiz_CV_BE_ES.pdf'],
+    ['product-ecommerce', 'es', '/Ariel_Ruiz_CV_Ecomm_ES.pdf'],
     ['ai-agentic', 'es', '/Ariel_Ruiz_CV_BE_ES.pdf'],
     ['leadership', 'es', '/Ariel_Ruiz_CV_Prod_ES.pdf'],
   ] as const)('resolves %s and %s against the configured base', (toggle, lang, path) => {

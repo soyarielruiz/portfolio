@@ -10,6 +10,10 @@ describe('useActiveToggle', () => {
     const { result, rerender } = renderHook(({ lang }: { lang: 'en' | 'es' }) => useActiveToggle(lang), { initialProps: { lang: 'en' } });
 
     expect(result.current.activeToggle).toBe('all');
+    expect(result.current.cvPath).toBe(getCvPath('all', 'en'));
+
+    act(() => result.current.setActiveToggle('platform'));
+    expect(result.current.activeToggle).toBe('platform');
     expect(result.current.cvPath).toBe(getCvPath('platform', 'en'));
 
     act(() => result.current.setActiveToggle('ai-agentic'));
@@ -25,6 +29,6 @@ describe('useActiveToggle', () => {
 
     act(() => result.current.setActiveToggle('all'));
     expect(result.current.activeToggle).toBe('all');
-    expect(result.current.cvPath).toBe(getCvPath('platform', 'en'));
+    expect(result.current.cvPath).toBe(getCvPath('all', 'en'));
   });
 });

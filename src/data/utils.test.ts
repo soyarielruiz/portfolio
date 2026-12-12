@@ -39,18 +39,18 @@ describe('filterByToggle', () => {
 
 describe('getCvPath', () => {
   it.each([
-    ['all', 'en', 'Ruiz_Ariel_Software_Engineer_ats.pdf'],
-    ['platform', 'en', 'Ruiz_Ariel_Software_Engineer_ats.pdf'],
-    ['platform', 'es', 'CV_Ariel_Ruiz_Infra.pdf'],
-    ['product-ecommerce', 'en', 'Ariel_Ruiz_SSE_Ecommerce.pdf'],
-    ['ai-agentic', 'en', 'Ariel_Ruiz_Resume_SE.pdf'],
-    ['leadership', 'en', 'Ariel_Ruiz_SSE_Product.pdf'],
-    ['all', 'es', 'CV_Ariel_Ruiz_Infra.pdf'],
-    ['product-ecommerce', 'es', 'CV_Ariel_Ruiz_Infra.pdf'],
-    ['ai-agentic', 'es', 'CV_Ariel_Ruiz_Infra.pdf'],
-    ['leadership', 'es', 'CV_Ariel_Ruiz_Infra.pdf'],
-  ] as const)('resolves %s and %s against the configured base', (toggle, lang, filename) => {
-    expect(getCvPath(toggle, lang)).toBe(`${import.meta.env.BASE_URL}${filename}`);
+    ['all', 'en', '/Ruiz_Ariel_Software_Engineer_ats.pdf'],
+    ['platform', 'en', '/Ariel_Ruiz_Resume_Infra_EN.pdf'],
+    ['platform', 'es', '/CV_Ariel_Ruiz_Infra.pdf'],
+    ['product-ecommerce', 'en', '/Ariel_Ruiz_SSE_Ecommerce.pdf'],
+    ['ai-agentic', 'en', '/Ariel_Ruiz_Resume_SE.pdf'],
+    ['leadership', 'en', '/Ariel_Ruiz_SSE_Product.pdf'],
+    ['all', 'es', '/CV_Ariel_Ruiz_Infra.pdf'],
+    ['product-ecommerce', 'es', '/Ariel_Ruiz_CV_BE_ES.pdf'],
+    ['ai-agentic', 'es', '/Ariel_Ruiz_CV_BE_ES.pdf'],
+    ['leadership', 'es', '/Ariel_Ruiz_CV_Prod_ES.pdf'],
+  ] as const)('resolves %s and %s against the configured base', (toggle, lang, path) => {
+    expect(getCvPath(toggle, lang)).toBe(`${import.meta.env.BASE_URL}${path.slice(1)}`);
   });
 
   it.each([

@@ -1,11 +1,11 @@
 import type { CvMapping, Experience, Language, Project, StackGroup, ToggleType } from '@/data/types';
 
 const cvFiles: CvMapping = {
-  all: { en: 'Ruiz_Ariel_Software_Engineer_ats.pdf', es: 'CV_Ariel_Ruiz_Infra.pdf' },
-  platform: { en: 'Ruiz_Ariel_Software_Engineer_ats.pdf', es: 'CV_Ariel_Ruiz_Infra.pdf' },
-  'product-ecommerce': { en: 'Ariel_Ruiz_SSE_Ecommerce.pdf', es: 'CV_Ariel_Ruiz_Infra.pdf' },
-  'ai-agentic': { en: 'Ariel_Ruiz_Resume_SE.pdf', es: 'CV_Ariel_Ruiz_Infra.pdf' },
-  leadership: { en: 'Ariel_Ruiz_SSE_Product.pdf', es: 'CV_Ariel_Ruiz_Infra.pdf' },
+  all: { en: '/Ruiz_Ariel_Software_Engineer_ats.pdf', es: '/CV_Ariel_Ruiz_Infra.pdf' },
+  platform: { en: '/Ariel_Ruiz_Resume_Infra_EN.pdf', es: '/CV_Ariel_Ruiz_Infra.pdf' },
+  'ai-agentic': { en: '/Ariel_Ruiz_Resume_SE.pdf', es: '/Ariel_Ruiz_CV_BE_ES.pdf' },
+  'product-ecommerce': { en: '/Ariel_Ruiz_SSE_Ecommerce.pdf', es: '/Ariel_Ruiz_CV_BE_ES.pdf' },
+  leadership: { en: '/Ariel_Ruiz_SSE_Product.pdf', es: '/Ariel_Ruiz_CV_Prod_ES.pdf' },
 };
 
 export function filterByToggle(experiences: Experience[], toggle: ToggleType): Experience[] {
@@ -14,7 +14,7 @@ export function filterByToggle(experiences: Experience[], toggle: ToggleType): E
 }
 
 export function getCvPath(toggle: ToggleType, lang: Language): string {
-  return `${import.meta.env.BASE_URL}${cvFiles[toggle][lang]}`;
+  return `${import.meta.env.BASE_URL}${cvFiles[toggle][lang].replace(/^\//, '')}`;
 }
 
 export function formatDateRange(start: string, end: string, lang: Language): string {

@@ -24,6 +24,8 @@ it('updates the hero CV href with the active toggle and language', () => {
   render(<App />);
 
   const main = within(screen.getByRole('main'));
+  expect(main.getByRole('link', { name: 'Download CV' }).getAttribute('href')).toBe(getCvPath('all', 'en'));
+  fireEvent.click(screen.getByRole('button', { name: 'Platform' }));
   expect(main.getByRole('link', { name: 'Download CV' }).getAttribute('href')).toBe(getCvPath('platform', 'en'));
   fireEvent.click(screen.getByRole('button', { name: 'AI/Agentic' }));
   expect(main.getByRole('link', { name: 'Download CV' }).getAttribute('href')).toBe(getCvPath('ai-agentic', 'en'));

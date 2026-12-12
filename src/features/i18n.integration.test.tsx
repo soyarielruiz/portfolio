@@ -10,7 +10,7 @@ it('updates experience, projects, stack, metrics and CV when language and domain
   fireEvent.click(screen.getByRole('button', { name: 'AI/Agentic' }));
   expect(header.getByRole('link', { name: 'Download CV' }).getAttribute('href')).toBe(`${import.meta.env.BASE_URL}Ariel_Ruiz_Resume_SE.pdf`);
   fireEvent.click(screen.getByRole('button', { name: 'ES' }));
-  expect(header.getByRole('link', { name: 'Descargar CV' }).getAttribute('href')).toBe(`${import.meta.env.BASE_URL}CV_Ariel_Ruiz_Infra.pdf`);
+  expect(header.getByRole('link', { name: 'Descargar CV' }).getAttribute('href')).toBe(`${import.meta.env.BASE_URL}Ariel_Ruiz_CV_BE_ES.pdf`);
   expect(screen.getByText('Reduje incidentes en producción de 1-2/día a 1-2/mes')).toBeTruthy();
   expect(screen.getByRole('heading', { name: 'Plataforma de Analítica Serverless' })).toBeTruthy();
   expect(screen.getByText('1 → 4 ingenieros')).toBeTruthy();

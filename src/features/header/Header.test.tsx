@@ -32,7 +32,7 @@ it('renders name, title, language toggle, and download button', () => {
 it('changes the Download CV href when activeToggle changes', () => {
   render(<HeaderWithState />);
 
-  expect(screen.getByRole('link', { name: 'Download CV' }).getAttribute('href')).toBe(getCvPath('platform', 'en'));
+  expect(screen.getByRole('link', { name: 'Download CV' }).getAttribute('href')).toBe(getCvPath('all', 'en'));
   fireEvent.click(screen.getByRole('button', { name: 'AI/Agentic' }));
   expect(screen.getByRole('link', { name: 'Download CV' }).getAttribute('href')).toBe(getCvPath('ai-agentic', 'en'));
 });

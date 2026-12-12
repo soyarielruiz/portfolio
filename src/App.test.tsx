@@ -14,7 +14,7 @@ it('updates the timeline and CV together when a domain is selected', () => {
     expect(screen.getByRole('heading', { name: experience.company.en })).toBeTruthy();
   }
   expect(screen.getByRole('button', { name: 'All' }).getAttribute('aria-pressed')).toBe('true');
-  expect(header.getByRole('link', { name: 'Download CV' }).getAttribute('href')).toBe(getCvPath('platform', 'en'));
+  expect(header.getByRole('link', { name: 'Download CV' }).getAttribute('href')).toBe(getCvPath('all', 'en'));
 
   fireEvent.click(screen.getByRole('button', { name: 'AI/Agentic' }));
 
@@ -30,7 +30,7 @@ it('updates the timeline and CV together when a domain is selected', () => {
   }
   expect(screen.getByRole('button', { name: 'All' }).getAttribute('aria-pressed')).toBe('true');
   expect(screen.getByRole('button', { name: 'AI/Agentic' }).getAttribute('aria-pressed')).toBe('false');
-  expect(header.getByRole('link', { name: 'Download CV' }).getAttribute('href')).toBe(getCvPath('platform', 'en'));
+  expect(header.getByRole('link', { name: 'Download CV' }).getAttribute('href')).toBe(getCvPath('all', 'en'));
 });
 
 it('language toggle changes UI labels from EN to ES', () => {

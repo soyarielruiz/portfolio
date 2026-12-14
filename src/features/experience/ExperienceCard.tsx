@@ -5,6 +5,7 @@ import Badge from '@/shared/ui/Badge';
 import Card from '@/shared/ui/Card';
 import type { Experience } from '@/data/types';
 import type { useLanguage } from '@/shared/hooks/useLanguage';
+import { Reveal } from '@/shared/ui/Reveal';
 
 type ExperienceCardProps = Pick<ReturnType<typeof useLanguage>, 'lang' | 't'> & {
   experience: Experience;
@@ -14,33 +15,32 @@ export function ExperienceCard({ experience, lang, t }: ExperienceCardProps) {
   const contributionsId = `${experience.id}-contributions`;
 
   return (
-    <Card>
-      <h3 className="text-lg font-semibold leading-tight text-foreground">
-        {experience.company[lang]}
-      </h3>
-      <p className="mb-1 text-sm text-foreground-muted">{experience.role[lang]}</p>
-      <p lang="en" className="mb-3 font-mono text-xs text-foreground-muted">
-        {formatDateRange(experience.start, experience.end, lang)}
-      </p>
-      <div className="mb-4 flex flex-wrap gap-2">
-        {experience.tags.map((tag) => (
-          <Badge key={tag}><ToggleLabel toggle={tag} t={t} /></Badge>
-        ))}
-      </div>
-      <h4 id={contributionsId} className="mb-2 text-xs font-medium uppercase tracking-wide text-foreground-muted">
-        {t('experience.contributions')}
-      </h4>
-      <ul
-        aria-labelledby={contributionsId}
-        className="relative space-y-2 pl-4 before:absolute before:inset-y-0 before:left-0 before:border-l-2 before:border-accent before:opacity-30"
-      >
-        {experience.highlights.map((highlight) => (
-          <li key={highlight.en} className="flex gap-2 text-sm leading-relaxed text-foreground">
-            <ChevronRight aria-hidden="true" size={14} className="mt-1 shrink-0 text-accent" />
-            <span>{highlight[lang]}</span>
-          </li>
-        ))}
-      </ul>
-    </Card>
+    <Reveal>
+      <Card>
+        <h3 className="text-lg font-semibold leading-[1.2] text-foreground">
+          {experience.company[lang]}
+        </h3>
+        <p className="mt-2 text-sm text-foreground-muted">{experience.role[lang]}</p>
+        <p lang="en" className="mt-1 mb-4 font-mono text-[13px] text-foreground-muted">
+          {formatDateRange(experience.start, experience.end, lang)}
+        </p>
+        <div className="mb-5 flex flex-wrap gap-2">
+          {experience.tags.map((tag) => (
+            <Badge key={tag}><ToggleLabel toggle={tag} t={t} /></Badge>
+          ))}
+        </div>
+        <h4 id={contributionsId} className="mb-3 text-sm font-medium text-foreground-muted">
+          {t('experience.contributions')}
+        </h4>
+        <ul aria-labelledby={contributionsId} className="space-y-3">
+          {experience.highlights.map((highlight) => (
+            <li key={highlight.en} className="flex gap-2 text-[17px] leading-[1.65] text-foreground">
+              <ChevronRight aria-hidden="true" size={14} className="mt-2 shrink-0 text-accent" />
+              <span>{highlight[lang]}</span>
+            </li>
+          ))}
+        </ul>
+      </Card>
+    </Reveal>
   );
 }

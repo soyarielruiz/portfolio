@@ -4,17 +4,21 @@
 
 :root {
   color-scheme: dark;
-  --bg: #0a0a0a;
-  --bg-subtle: #121212;
-  --border: #262626;
-  --text: #e5e5e5;
-  --text-muted: #a3a3a3;
-  --accent: #22c55e;
-  --accent-muted: #16a34a;
+  --bg: #0b0f0e;
+  --bg-card: #121614;
+  --bg-subtle: #161b18;
+  --border: #243b32;
+  --border-strong: #2f4a3d;
+  --text: #e5e7eb;
+  --text-muted: #9ca3af;
+  --accent: #4ade80;
+  --accent-soft: #86efac;
+  --accent-muted: var(--accent-soft);
   --danger: #ef4444;
 }
 
 body {
   @apply bg-background font-sans text-foreground;
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.65;
 }

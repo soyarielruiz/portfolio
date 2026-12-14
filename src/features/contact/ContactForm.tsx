@@ -5,6 +5,7 @@ import { dictionary } from '@/data/i18n';
 import { createContactSchema, type ContactFormValues } from '@/features/contact/contactSchema';
 import type { Language } from '@/data/types';
 import type { useLanguage } from '@/shared/hooks/useLanguage';
+import { Reveal } from '@/shared/ui/Reveal';
 
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 // Public key by design (Web3Forms): safe to expose client-side.
@@ -68,45 +69,47 @@ export function ContactForm({ lang = 'en', t = (key) => dictionary[lang][key] }:
     }
   }
 
-  const inputClass = 'min-h-11 w-full rounded-md border border-border bg-background-subtle px-4 py-2 text-foreground focus:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent';
+  const inputClass = 'min-h-11 w-full rounded-xl border border-border bg-background-subtle px-4 py-2 text-foreground focus:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent';
   const labelClass = 'mb-1 block text-sm font-medium text-foreground';
   const errorClass = 'mt-1 text-xs text-danger';
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="border-t border-border py-12 sm:py-16 lg:py-20">
-      <h2 id="contact-heading" className="mb-6 text-2xl font-semibold leading-tight text-foreground sm:mb-8 sm:text-3xl">{t('contact')}</h2>
-      <form noValidate onSubmit={handleSubmit(submitForm)} className="max-w-2xl space-y-4">
-        <div className="space-y-1">
-          <label htmlFor="contact-name" className={labelClass}>{t('contact.name')}</label>
-          <input id="contact-name" autoComplete="name" aria-invalid={Boolean(errors.name)}
-            aria-describedby={errors.name ? 'contact-name-error' : undefined}
-            className={inputClass} {...register('name')} />
-          {errors.name && <p id="contact-name-error" role="alert" className={errorClass}>{errorMessage(errors.name.message)}</p>}
-        </div>
-        <div className="space-y-1">
-          <label htmlFor="contact-email" className={labelClass}>{t('contact.email')}</label>
-          <input id="contact-email" type="email" autoComplete="email" aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? 'contact-email-error' : undefined}
-            className={inputClass} {...register('email')} />
-          {errors.email && <p id="contact-email-error" role="alert" className={errorClass}>{errorMessage(errors.email.message)}</p>}
-        </div>
-        <div className="space-y-1">
-          <label htmlFor="contact-message" className={labelClass}>{t('contact.message')}</label>
-          <textarea id="contact-message" rows={5} aria-invalid={Boolean(errors.message)}
-            aria-describedby={errors.message ? 'contact-message-error' : undefined}
-            className={inputClass} {...register('message')} />
-          {errors.message && <p id="contact-message-error" role="alert" className={errorClass}>{errorMessage(errors.message.message)}</p>}
-        </div>
-        <button type="submit" disabled={isSubmitting}
-          className="min-h-11 w-full rounded-md bg-accent px-4 py-2 font-medium text-black hover:bg-accent-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50">
-          {t(isSubmitting ? 'contact.submitting' : 'contact.submit')}
-        </button>
-        {submitted && <p role="status" className="py-4 text-center font-medium text-accent">{t('contact.success')}</p>}
-        {submitError && <p role="alert" className="text-sm text-danger">{t('contact.error.submit')}</p>}
-      </form>
-      <a className="mt-4 inline-flex min-h-11 items-center text-accent underline hover:text-accent-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent" href="mailto:soyarielruiz@gmail.com">
-        {t('footer.emailFallback')}
-      </a>
-    </section>
+    <Reveal>
+      <section id="contact" aria-labelledby="contact-heading" className="border-t border-border py-12 md:py-20">
+        <h2 id="contact-heading" className="mb-8 text-2xl font-semibold leading-[1.2] text-foreground md:text-[28px]">{t('contact')}</h2>
+        <form noValidate onSubmit={handleSubmit(submitForm)} className="max-w-2xl space-y-5">
+          <div className="space-y-1">
+            <label htmlFor="contact-name" className={labelClass}>{t('contact.name')}</label>
+            <input id="contact-name" autoComplete="name" aria-invalid={Boolean(errors.name)}
+              aria-describedby={errors.name ? 'contact-name-error' : undefined}
+              className={inputClass} {...register('name')} />
+            {errors.name && <p id="contact-name-error" role="alert" className={errorClass}>{errorMessage(errors.name.message)}</p>}
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="contact-email" className={labelClass}>{t('contact.email')}</label>
+            <input id="contact-email" type="email" autoComplete="email" aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? 'contact-email-error' : undefined}
+              className={inputClass} {...register('email')} />
+            {errors.email && <p id="contact-email-error" role="alert" className={errorClass}>{errorMessage(errors.email.message)}</p>}
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="contact-message" className={labelClass}>{t('contact.message')}</label>
+            <textarea id="contact-message" rows={5} aria-invalid={Boolean(errors.message)}
+              aria-describedby={errors.message ? 'contact-message-error' : undefined}
+              className={inputClass} {...register('message')} />
+            {errors.message && <p id="contact-message-error" role="alert" className={errorClass}>{errorMessage(errors.message.message)}</p>}
+          </div>
+          <button type="submit" disabled={isSubmitting}
+            className="min-h-11 w-full rounded-xl border border-border bg-background-subtle px-4 py-2 font-medium text-foreground hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50">
+            {t(isSubmitting ? 'contact.submitting' : 'contact.submit')}
+          </button>
+          {submitted && <p role="status" className="py-4 text-center font-medium text-foreground">{t('contact.success')}</p>}
+          {submitError && <p role="alert" className="text-sm text-danger">{t('contact.error.submit')}</p>}
+        </form>
+        <a className="mt-4 inline-flex min-h-11 items-center text-foreground underline hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent" href="mailto:soyarielruiz@gmail.com">
+          {t('footer.emailFallback')}
+        </a>
+      </section>
+    </Reveal>
   );
 }

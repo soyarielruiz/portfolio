@@ -4,7 +4,7 @@ export type MermaidData = { nodes: MermaidNode[]; edges: { from: string; to: str
 type Position = { x: number; y: number };
 
 const nodePattern = /([A-Za-z]\w*)\s*(\[\(.*?\)\]|\[\/.*?\/\]|\[.*?\])/g;
-const edgePattern = /([A-Za-z]\w*)\s*-->\s*([A-Za-z]\w*)/;
+const edgePattern = /([A-Za-z]\w*)(?:\s*(?:\[\(.*?\)\]|\[\/.*?\/\]|\[.*?\]))?\s*-->\s*([A-Za-z]\w*)/;
 
 export function parseMermaidFlowchart(chart: string): MermaidData {
   const nodes = new Map<string, MermaidNode>();

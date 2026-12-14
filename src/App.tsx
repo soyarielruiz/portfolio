@@ -7,18 +7,22 @@ import { ProjectsSection } from '@/features/projects/ProjectsSection';
 import { StackSection } from '@/features/stack/StackSection';
 import { ToggleBar } from '@/features/toggles/ToggleBar';
 import { useActiveToggle } from '@/shared/hooks/useActiveToggle';
+import { useIntersectionObserver } from '@/shared/hooks/useIntersectionObserver';
 import { useLanguage } from '@/shared/hooks/useLanguage';
 
 export function App() {
   const language = useLanguage();
   const { activeToggle, setActiveToggle, cvPath } = useActiveToggle(language.lang);
+  const heroEnd = useIntersectionObserver<HTMLDivElement>({ once: false, initialIsIntersecting: true });
+  const headerVisible = typeof IntersectionObserver === 'undefined' || !heroEnd.isIntersecting;
 
   return (
     <div lang={language.lang} className="min-h-screen">
-      <Header cvPath={cvPath} {...language} />
-      <main className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
-        <Hero cvPath={cvPath} t={language.t} />
-        <div className="border-t border-border py-12 sm:py-16 lg:py-20">
+      <Header cvPath={cvPath} isVisible={headerVisible} t={language.t} />
+      <main className="mx-auto w-full max-w-[960px] px-6">
+        <Hero cvPath={cvPath} {...language} />
+        <div ref={heroEnd.ref} aria-hidden="true" className="h-px" />
+        <div className="border-t border-border py-12 md:py-20">
           <ToggleBar activeToggle={activeToggle} setActiveToggle={setActiveToggle} t={language.t} />
           <ExperienceTimeline activeToggle={activeToggle} lang={language.lang} t={language.t} />
         </div>

@@ -1,13 +1,16 @@
 import { expect, test } from '@playwright/test';
 
-test('shows the homepage header and footer', async ({ page }) => {
+test('shows the hero first and reveals the compact header after scrolling past it', async ({ page }) => {
   await page.goto('/');
 
+  await expect(page.getByRole('heading', { level: 1, name: 'Ariel Alejandro Ruiz' })).toBeVisible();
+  await expect(page.getByRole('banner')).toBeHidden();
+  await page.locator('footer').scrollIntoViewIfNeeded();
   await expect(page.getByRole('banner')).toBeVisible();
   await expect(page.getByRole('contentinfo')).toBeVisible();
 });
 
-for (const width of [375, 768, 1280]) {
+for (const width of [375, 390, 768, 1280]) {
   test(`keeps controls usable and avoids horizontal overflow at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
@@ -29,6 +32,21 @@ for (const width of [375, 768, 1280]) {
     expect(box.height).toBeGreaterThanOrEqual(44);
   });
 }
+
+test('expands architecture as a vertical flow on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 900 });
+  await page.goto('/');
+
+  const toggle = page.getByRole('button', { name: 'View architecture' });
+  await toggle.scrollIntoViewIfNeeded();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+
+  const architecture = page.getByRole('list', { name: 'Comms Tracking Architecture' });
+  await expect(architecture).toBeVisible();
+  await expect(architecture.getByText('Sparkpost Webhook')).toBeVisible();
+  await expect(architecture.getByText('Dashboard')).toBeVisible();
+});
 
 test('serves the CV for the selected domain', async ({ page, request }) => {
   await page.goto('/');

@@ -38,10 +38,10 @@ it('language toggle changes UI labels from EN to ES', () => {
 
   fireEvent.click(screen.getByRole('button', { name: 'ES' }));
 
-  const header = screen.getByRole('banner');
-  expect(within(header).getByRole('button', { name: 'ES' }).getAttribute('aria-pressed')).toBe('true');
-  expect(within(header).getByRole('link', { name: 'Descargar CV' })).toBeTruthy();
-  expect(within(header).getByText('Ingeniero Senior Backend & Plataforma')).toBeTruthy();
+  const main = within(screen.getByRole('main'));
+  expect(main.getByRole('button', { name: 'ES' }).getAttribute('aria-pressed')).toBe('true');
+  expect(main.getByRole('link', { name: 'Descargar CV' })).toBeTruthy();
+  expect(main.getByText('Ingeniero Senior Backend & Plataforma')).toBeTruthy();
   expect(screen.getByRole('button', { name: 'IA/Agéntico' })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Plataforma' })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Producto/Ecommerce' })).toBeTruthy();

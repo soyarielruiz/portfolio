@@ -14,8 +14,8 @@ it('renders without crashing given valid Mermaid source', async () => {
   await waitFor(() => {
     expect(screen.getByRole('img', { name: 'Test diagram' })).toBeTruthy();
   });
-  expect(screen.getByText('Input')).toBeTruthy();
-  expect(screen.getByText('Output')).toBeTruthy();
+  expect(screen.getAllByText('Input').length).toBeGreaterThan(0);
+  expect(screen.getAllByText('Output').length).toBeGreaterThan(0);
 });
 
 it('renders the public Mermaid diagram source through its path', async () => {
@@ -26,7 +26,7 @@ it('renders the public Mermaid diagram source through its path', async () => {
   await waitFor(() => {
     expect(screen.getByRole('img', { name: 'Event tracking' })).toBeTruthy();
   });
-  expect(screen.getByText('OpenSearch')).toBeTruthy();
+  expect(screen.getAllByText('OpenSearch').length).toBeGreaterThan(0);
 });
 
 it('shows the localized loading error when the diagram cannot be fetched', async () => {

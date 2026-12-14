@@ -1,0 +1,15 @@
+.narrative {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 300ms ease-out;
+}
+
+.narrative.expanded {
+  max-height: 1000px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .narrative {
+    transition: none;
+  }
+}

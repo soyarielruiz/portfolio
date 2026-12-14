@@ -7,13 +7,14 @@ import Card from '@/shared/ui/Card';
 import type { Experience } from '@/data/types';
 import type { useLanguage } from '@/shared/hooks/useLanguage';
 import { Reveal } from '@/shared/ui/Reveal';
+import './ExperienceCard.css';
 
 type ExperienceCardProps = Pick<ReturnType<typeof useLanguage>, 'lang' | 't'> & {
   experience: Experience;
 };
 
 export function ExperienceCard({ experience, lang, t }: ExperienceCardProps) {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState<boolean>(false);
   const contributionsId = `${experience.id}-contributions`;
   const narrativeId = `${experience.id}-narrative`;
   const narrative = [
@@ -56,7 +57,7 @@ export function ExperienceCard({ experience, lang, t }: ExperienceCardProps) {
               type="button"
               aria-expanded={expanded}
               aria-controls={narrativeId}
-              onClick={() => setExpanded(!expanded)}
+              onClick={() => setExpanded((isExpanded) => !isExpanded)}
               className="mt-4 flex min-h-11 items-center gap-2 text-left font-semibold text-foreground hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
             >
               {expanded ? <ChevronDown aria-hidden="true" size={16} /> : <ChevronRight aria-hidden="true" size={16} />}
@@ -65,23 +66,21 @@ export function ExperienceCard({ experience, lang, t }: ExperienceCardProps) {
             <div
               id={narrativeId}
               aria-hidden={!expanded}
-              className={`grid motion-safe:transition-[grid-template-rows,visibility] motion-safe:duration-200 motion-safe:ease-out ${expanded ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]'}`}
+              className={`narrative${expanded ? ' expanded' : ''}`}
             >
-              <div className="min-h-0 overflow-hidden">
-                <div className="space-y-5 pt-4">
-                  {narrative.map(({ key, icon: Icon }) => {
-                    const text = experience[key];
-                    return text && (
-                      <section key={key}>
-                        <h4 className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                          <Icon aria-hidden="true" size={16} />
-                          {t(`experience.${key}`)}
-                        </h4>
-                        <p className="mt-2 break-words text-[17px] leading-[1.65] text-foreground-muted">{text[lang]}</p>
-                      </section>
-                    );
-                  })}
-                </div>
+              <div className="space-y-5 pt-4">
+                {narrative.map(({ key, icon: Icon }) => {
+                  const text = experience[key];
+                  return text && (
+                    <section key={key}>
+                      <h4 className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                        <Icon aria-hidden="true" size={16} />
+                        {t(`experience.${key}`)}
+                      </h4>
+                      <p className="mt-2 break-words text-[17px] leading-[1.65] text-foreground-muted">{text[lang]}</p>
+                    </section>
+                  );
+                })}
               </div>
             </div>
           </>

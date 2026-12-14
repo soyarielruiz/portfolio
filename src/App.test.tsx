@@ -1,10 +1,13 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { afterEach, expect, it } from 'vitest';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, expect, it, vi } from 'vitest';
 import { App } from '@/App';
 import { experiences } from '@/data/experience';
 import { getCvPath } from '@/data/utils';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
 it('updates the timeline and CV together when a domain is selected', () => {
   render(<App />);
@@ -33,7 +36,7 @@ it('updates the timeline and CV together when a domain is selected', () => {
   expect(header.getByRole('link', { name: 'Download CV' }).getAttribute('href')).toBe(getCvPath('all', 'en'));
 });
 
-it('language toggle changes UI labels from EN to ES', () => {
+it('language toggle changes UI labels from EN to ES', async () => {
   render(<App />);
 
   fireEvent.click(screen.getByRole('button', { name: 'ES' }));
@@ -48,7 +51,7 @@ it('language toggle changes UI labels from EN to ES', () => {
   expect(screen.getByRole('button', { name: 'Liderazgo' })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Todos' }).getAttribute('aria-pressed')).toBe('true');
   expect(screen.getByRole('heading', { name: 'Experiencia' })).toBeTruthy();
-  expect(screen.getByRole('heading', { name: 'Cómo trabajo' })).toBeTruthy();
+  expect(await screen.findByRole('heading', { name: 'Cómo trabajo' })).toBeTruthy();
   expect(screen.getAllByText('Contribuciones clave').length).toBeGreaterThan(0);
   expect(screen.getByRole('heading', { name: 'Lenguajes' })).toBeTruthy();
   expect(screen.getByRole('heading', { name: 'Datos' })).toBeTruthy();
@@ -62,10 +65,10 @@ it('language toggle changes UI labels from EN to ES', () => {
   expect(screen.getByRole('link', { name: /O escribime directo/ })).toBeTruthy();
 });
 
-it('places principles between experience and stack and localizes expanded narratives', () => {
+it('places principles between experience and stack and localizes expanded narratives', async () => {
   render(<App />);
   const experience = screen.getByRole('region', { name: 'Experience' });
-  const principles = screen.getByRole('region', { name: 'How I work' });
+  const principles = await screen.findByRole('region', { name: 'How I work' });
   const stack = screen.getByRole('region', { name: 'Stack' });
   expect(experience.compareDocumentPosition(principles) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   expect(principles.compareDocumentPosition(stack) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -73,4 +76,31 @@ it('places principles between experience and stack and localizes expanded narrat
   fireEvent.click(screen.getByRole('button', { name: 'ES' }));
   expect(within(experience).getByRole('heading', { name: 'Contexto' })).toBeTruthy();
   expect(within(experience).getByRole('button', { name: 'Ver menos' })).toBeTruthy();
+});
+
+it('loads principles only after ten percent of its placeholder enters the viewport', async () => {
+  let callback: IntersectionObserverCallback | undefined;
+  let target: Element | undefined;
+  const disconnect = vi.fn();
+  class Observer {
+    constructor(private cb: IntersectionObserverCallback, private options?: IntersectionObserverInit) {}
+    observe = (element: Element) => {
+      if (this.options?.threshold === 0.1 && element.getAttribute('aria-busy') === 'true') {
+        callback = this.cb;
+        target = element;
+      }
+    };
+    disconnect = disconnect;
+  }
+  vi.stubGlobal('IntersectionObserver', Observer);
+
+  render(<App />);
+  expect(screen.queryByRole('heading', { name: 'How I work' })).toBeNull();
+  if (!target || !callback) throw new Error('Expected the principles placeholder to be observed');
+  const entry = { target, isIntersecting: true, intersectionRatio: 0.05 } as IntersectionObserverEntry;
+  act(() => callback?.([entry], {} as IntersectionObserver));
+  expect(screen.queryByRole('heading', { name: 'How I work' })).toBeNull();
+  act(() => callback?.([{ ...entry, intersectionRatio: 0.1 }], {} as IntersectionObserver));
+  expect(await screen.findByRole('heading', { name: 'How I work' })).toBeTruthy();
+  expect(disconnect).toHaveBeenCalled();
 });

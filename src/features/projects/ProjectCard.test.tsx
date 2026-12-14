@@ -1,11 +1,42 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, expect, it } from 'vitest';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, expect, it, vi } from 'vitest';
 import { dictionary } from '@/data/i18n';
 import { projects } from '@/data/projects';
 import { ProjectCard } from '@/features/projects/ProjectCard';
 import type { TranslationKey } from '@/data/i18n';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+it('loads the architecture only after its card enters the viewport', async () => {
+  let callback: IntersectionObserverCallback | undefined;
+  let target: Element | undefined;
+  let options: IntersectionObserverInit | undefined;
+  class Observer {
+    constructor(cb: IntersectionObserverCallback, init?: IntersectionObserverInit) {
+      callback = cb;
+      options = init;
+    }
+    observe = (element: Element) => { target = element; };
+    disconnect = vi.fn();
+  }
+  vi.stubGlobal('IntersectionObserver', Observer);
+  const fetchDiagram = vi.fn<typeof fetch>().mockResolvedValue(
+    new Response('flowchart TD\n  A[Input] --> B[Output]'),
+  );
+  vi.stubGlobal('fetch', fetchDiagram);
+  const project = projects.find((item) => item.diagram);
+  if (!project) throw new Error('Expected a project with an architecture diagram');
+
+  render(<ProjectCard project={project} lang="en" t={(key: TranslationKey) => dictionary.en[key]} />);
+  expect(fetchDiagram).not.toHaveBeenCalled();
+  expect(options?.threshold).toBe(0.1);
+  if (!target || !callback) throw new Error('Expected the project card to be observed');
+  act(() => callback?.([{ target, isIntersecting: true, intersectionRatio: 0.1 } as IntersectionObserverEntry], {} as IntersectionObserver));
+  await waitFor(() => expect(fetchDiagram).toHaveBeenCalledTimes(1));
+});
 
 it('shows and hides the decision detail when its button is clicked', () => {
   const project = projects[0];

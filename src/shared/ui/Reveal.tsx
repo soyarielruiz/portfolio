@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { useIntersectionObserver } from '@/shared/hooks/useIntersectionObserver';
 import { joinClasses } from '@/shared/utils/joinClasses';
@@ -8,7 +9,13 @@ type RevealProps = {
 };
 
 export function Reveal({ children, className }: RevealProps) {
-  const { ref, isIntersecting } = useIntersectionObserver<HTMLDivElement>();
+  const [reducedMotion] = useState(() =>
+    typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
+  const { ref, isIntersecting } = useIntersectionObserver<HTMLDivElement>({
+    disabled: reducedMotion,
+    initialIsIntersecting: reducedMotion,
+  });
 
   return (
     <div

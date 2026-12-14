@@ -39,3 +39,20 @@ it('shows the localized rendering error when the diagram is invalid', async () =
   render(<MermaidDiagram chart="invalid" title="Test" renderError="El diagrama no se pudo renderizar." />);
   expect((await screen.findByRole('alert')).textContent).toBe('El diagrama no se pudo renderizar.');
 });
+
+it('waits for the mobile architecture toggle before loading the diagram', async () => {
+  vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({
+    matches: false,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }));
+  const fetchDiagram = vi.fn<typeof fetch>().mockResolvedValue(
+    new Response('flowchart TD\n  A[Input] --> B[Output]'),
+  );
+  vi.stubGlobal('fetch', fetchDiagram);
+  render(<MermaidDiagram path="/diagram.mmd" title="Test diagram" />);
+  expect(fetchDiagram).not.toHaveBeenCalled();
+  screen.getByRole('button', { name: 'View architecture' }).click();
+  await waitFor(() => expect(fetchDiagram).toHaveBeenCalledTimes(1));
+  expect(await screen.findByRole('list', { name: 'Test diagram' })).toBeTruthy();
+});

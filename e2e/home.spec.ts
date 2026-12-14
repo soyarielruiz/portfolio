@@ -37,6 +37,7 @@ test('expands architecture as a vertical flow on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 900 });
   await page.goto('/');
 
+  await page.getByRole('heading', { name: 'Serverless Analytics Platform' }).scrollIntoViewIfNeeded();
   const toggle = page.getByRole('button', { name: 'View architecture' });
   await toggle.scrollIntoViewIfNeeded();
   await toggle.click();
@@ -46,6 +47,46 @@ test('expands architecture as a vertical flow on mobile', async ({ page }) => {
   await expect(architecture).toBeVisible();
   await expect(architecture.getByText('Sparkpost Webhook')).toBeVisible();
   await expect(architecture.getByText('Dashboard')).toBeVisible();
+});
+
+test('loads architecture resources only when needed', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 900 });
+  const requests: string[] = [];
+  page.on('request', (request) => {
+    if (/Mermaid(Diagram|Flowchart)-|eventbrite-comms-tracking\.mmd/.test(request.url())) {
+      requests.push(request.url());
+    }
+  });
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+  expect(requests).toEqual([]);
+
+  await page.getByRole('heading', { name: 'Serverless Analytics Platform' }).scrollIntoViewIfNeeded();
+  const toggle = page.getByRole('button', { name: 'View architecture' });
+  await expect(toggle).toBeVisible();
+  expect(requests.some((url) => url.includes('MermaidDiagram-'))).toBe(true);
+  expect(requests.some((url) => /MermaidFlowchart-|eventbrite-comms-tracking\.mmd/.test(url))).toBe(false);
+
+  await toggle.click();
+  await expect(page.getByRole('list', { name: 'Comms Tracking Architecture' })).toBeVisible();
+  expect(requests.some((url) => url.includes('MermaidFlowchart-'))).toBe(true);
+  expect(requests.some((url) => url.includes('eventbrite-comms-tracking.mmd'))).toBe(true);
+});
+
+test('loads the desktop architecture when its card enters the viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const requests: string[] = [];
+  page.on('request', (request) => {
+    if (/Mermaid(Diagram|Flowchart)-|eventbrite-comms-tracking\.mmd/.test(request.url())) {
+      requests.push(request.url());
+    }
+  });
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+  expect(requests).toEqual([]);
+  await page.getByRole('heading', { name: 'Serverless Analytics Platform' }).scrollIntoViewIfNeeded();
+  await expect(page.getByRole('img', { name: 'Comms Tracking Architecture' })).toBeVisible();
+  expect(requests.some((url) => url.includes('MermaidFlowchart-'))).toBe(true);
 });
 
 test('serves the CV for the selected domain', async ({ page, request }) => {

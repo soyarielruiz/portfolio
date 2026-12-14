@@ -14,8 +14,25 @@ export function MermaidDiagram({ chart, path, title, loadError = 'Failed to load
   const [source, setSource] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [expanded, setExpanded] = useState(false);
+  const [desktop, setDesktop] = useState(() =>
+    typeof window.matchMedia !== 'function' || window.matchMedia('(min-width: 768px)').matches,
+  );
+  const [requested, setRequested] = useState(desktop);
 
   useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return;
+    const media = window.matchMedia('(min-width: 768px)');
+    const update = () => {
+      setDesktop(media.matches);
+      if (media.matches) setRequested(true);
+    };
+    media.addEventListener('change', update);
+    update();
+    return () => media.removeEventListener('change', update);
+  }, []);
+
+  useEffect(() => {
+    if (!requested) return;
     let active = true;
 
     async function loadSource() {
@@ -36,10 +53,7 @@ export function MermaidDiagram({ chart, path, title, loadError = 'Failed to load
 
     void loadSource();
     return () => { active = false; };
-  }, [chart, path]);
-
-  if (error) return <p role="alert" className="mt-4 text-sm text-danger" title={error}>{loadError}</p>;
-  if (!source) return <div aria-busy="true" className="mt-4 min-h-8" />;
+  }, [chart, path, requested]);
 
   return (
     <div className="mt-6 min-w-0">
@@ -47,16 +61,24 @@ export function MermaidDiagram({ chart, path, title, loadError = 'Failed to load
         type="button"
         aria-expanded={expanded}
         aria-controls={`${id}-diagram`}
-        onClick={() => setExpanded((isExpanded) => !isExpanded)}
+        onClick={() => {
+          setRequested(true);
+          setExpanded((isExpanded) => !isExpanded);
+        }}
         className="flex min-h-11 w-full items-center justify-between gap-3 rounded-xl border border-border px-4 text-left font-semibold text-foreground hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent md:hidden"
       >
         <span>View architecture</span>
         <ChevronDown aria-hidden="true" size={18} />
       </button>
       <div id={`${id}-diagram`} className={expanded ? 'mt-4 min-w-0' : 'mt-4 hidden min-w-0 md:block'}>
-        <Suspense fallback={<div aria-busy="true" className="min-h-8" />}>
-          <MermaidFlowchart chart={source} title={title} renderError={renderError} />
-        </Suspense>
+        {(desktop || expanded) && (
+          error ? <p role="alert" className="text-sm text-danger" title={error}>{loadError}</p> :
+            source ? (
+              <Suspense fallback={<div aria-busy="true" className="min-h-8" />}>
+                <MermaidFlowchart chart={source} title={title} renderError={renderError} />
+              </Suspense>
+            ) : <div aria-busy="true" className="min-h-8" />
+        )}
       </div>
     </div>
   );

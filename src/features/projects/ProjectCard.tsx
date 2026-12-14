@@ -1,11 +1,15 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import type { Language, Project } from '@/data/types';
 import Badge from '@/shared/ui/Badge';
 import Card from '@/shared/ui/Card';
-import { MermaidDiagram } from '@/shared/ui/MermaidDiagram';
+import { useIntersectionObserver } from '@/shared/hooks/useIntersectionObserver';
 import type { useLanguage } from '@/shared/hooks/useLanguage';
 import { Reveal } from '@/shared/ui/Reveal';
+
+const MermaidDiagram = lazy(() =>
+  import('@/shared/ui/MermaidDiagram').then((module) => ({ default: module.MermaidDiagram })),
+);
 
 type ProjectCardProps = {
   project: Project;
@@ -15,9 +19,14 @@ type ProjectCardProps = {
 
 export function ProjectCard({ project, lang, t }: ProjectCardProps) {
   const [expandedDecision, setExpandedDecision] = useState<number | null>(null);
+  const { ref, isIntersecting } = useIntersectionObserver<HTMLDivElement>({
+    threshold: 0.1,
+    disabled: !project.diagram,
+  });
 
   return (
     <Reveal>
+      <div ref={ref}>
       <Card>
         <div className="flex min-w-0 flex-col gap-2 md:flex-row md:items-start md:justify-between">
           <h3 className="min-w-0 break-words text-lg font-semibold leading-[1.2]">{project.title[lang]}</h3>
@@ -60,11 +69,14 @@ export function ProjectCard({ project, lang, t }: ProjectCardProps) {
             })}
           </ul>
         </section>
-        {project.diagram && (
-          <MermaidDiagram path={project.diagram} title={t('diagram.eventbrite.title')}
-            loadError={t('diagram.error.load')} renderError={t('diagram.error.render')} />
+        {project.diagram && isIntersecting && (
+          <Suspense fallback={<div aria-busy="true" className="mt-6 min-h-11 rounded-xl bg-background-subtle" />}>
+            <MermaidDiagram path={project.diagram} title={t('diagram.eventbrite.title')}
+              loadError={t('diagram.error.load')} renderError={t('diagram.error.render')} />
+          </Suspense>
         )}
       </Card>
+      </div>
     </Reveal>
   );
 }

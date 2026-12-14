@@ -11,6 +11,10 @@ export type Experience = {
   end: string;
   tags: ToggleType[];
   highlights: LocalizedText[];
+  context?: LocalizedText;
+  problem?: LocalizedText;
+  solution?: LocalizedText;
+  learning?: LocalizedText;
 };
 
 export type Project = {

@@ -3,6 +3,7 @@ import { ContactForm } from '@/features/contact/ContactForm';
 import { Footer } from '@/features/footer/Footer';
 import { Header } from '@/features/header/Header';
 import { Hero } from '@/features/hero/Hero';
+import { Principles } from '@/features/principles/Principles';
 import { ProjectsSection } from '@/features/projects/ProjectsSection';
 import { StackSection } from '@/features/stack/StackSection';
 import { ToggleBar } from '@/features/toggles/ToggleBar';
@@ -26,6 +27,7 @@ export function App() {
           <ToggleBar activeToggle={activeToggle} setActiveToggle={setActiveToggle} t={language.t} />
           <ExperienceTimeline activeToggle={activeToggle} lang={language.lang} t={language.t} />
         </div>
+        <Principles lang={language.lang} t={language.t} />
         <StackSection lang={language.lang} t={language.t} />
         <ProjectsSection lang={language.lang} t={language.t} />
         <ContactForm lang={language.lang} t={language.t} />

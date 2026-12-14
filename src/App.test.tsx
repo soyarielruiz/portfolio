@@ -48,6 +48,7 @@ it('language toggle changes UI labels from EN to ES', () => {
   expect(screen.getByRole('button', { name: 'Liderazgo' })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Todos' }).getAttribute('aria-pressed')).toBe('true');
   expect(screen.getByRole('heading', { name: 'Experiencia' })).toBeTruthy();
+  expect(screen.getByRole('heading', { name: 'Cómo trabajo' })).toBeTruthy();
   expect(screen.getAllByText('Contribuciones clave').length).toBeGreaterThan(0);
   expect(screen.getByRole('heading', { name: 'Lenguajes' })).toBeTruthy();
   expect(screen.getByRole('heading', { name: 'Datos' })).toBeTruthy();
@@ -59,4 +60,17 @@ it('language toggle changes UI labels from EN to ES', () => {
   expect(screen.getByRole('button', { name: 'Enviar mensaje' })).toBeTruthy();
   expect(screen.getByText('© 2026 Ariel Ruiz. Todos los derechos reservados.')).toBeTruthy();
   expect(screen.getByRole('link', { name: /O escribime directo/ })).toBeTruthy();
+});
+
+it('places principles between experience and stack and localizes expanded narratives', () => {
+  render(<App />);
+  const experience = screen.getByRole('region', { name: 'Experience' });
+  const principles = screen.getByRole('region', { name: 'How I work' });
+  const stack = screen.getByRole('region', { name: 'Stack' });
+  expect(experience.compareDocumentPosition(principles) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(principles.compareDocumentPosition(stack) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  fireEvent.click(within(experience).getAllByRole('button', { name: 'Read more' })[0]);
+  fireEvent.click(screen.getByRole('button', { name: 'ES' }));
+  expect(within(experience).getByRole('heading', { name: 'Contexto' })).toBeTruthy();
+  expect(within(experience).getByRole('button', { name: 'Ver menos' })).toBeTruthy();
 });

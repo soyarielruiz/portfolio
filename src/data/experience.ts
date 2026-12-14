@@ -12,6 +12,10 @@ export const experiences: Experience[] = [
       { en: 'Cut production incidents from 1-2/day to 1-2/month', es: 'Reduje incidentes en producción de 1-2/día a 1-2/mes' },
       { en: 'Reduced dispatch ops from 2x8h shifts to 2h total', es: 'Reduje operaciones de despacho de 2 turnos de 8h a 2h en total' },
     ],
+    context: { en: 'Logistics platform migration from legacy to microservices. Inbound team responsible for product intake at distribution center.', es: 'Migración de plataforma logística de legacy a microservicios. Equipo inbound responsable de ingreso de productos al centro de distribución.' },
+    problem: { en: '1-2 incidents/day: flow errors in old vendor systems, on-call reported incomprehensible failures. Dispatch process (truck intake → classify → store → prepare → ship to branches/homes) took 16h.', es: '1-2 incidentes/día: errores de flujo en sistemas vendor viejos, on-call reportaba fallas incomprensibles. Proceso de dispatch (intake de camión → clasificar → guardar → preparar → enviar a sucursales/hogares) tomaba 16h.' },
+    solution: { en: 'Migration to microservices reduced incidents. MCP server identified 4am errors (truck arrival time) faster. Dispatch optimization: 16h → 2h.', es: 'Migración a microservicios redujo incidentes. MCP server identificaba errores de las 4am (hora de llegada de camiones) más rápido. Optimización de dispatch: 16h → 2h.' },
+    learning: { en: 'Understand the business before coding. Agreed with POs and other teams on boundaries and responsibilities before writing code.', es: 'Entender el negocio antes de codificar. Acordé con POs y otros equipos boundaries y responsabilidades antes de escribir código.' },
   },
   {
     id: 'toolbox',
@@ -24,6 +28,10 @@ export const experiences: Experience[] = [
       { en: 'Reduced payment failures by ~40% via incident documentation and runbooks', es: 'Reduje fallas de pago en ~40% mediante documentación de incidentes y runbooks' },
       { en: 'Led technical agreements with team, PO and client to unblock features in a 3-dev squad', es: 'Lideré acuerdos técnicos con el equipo, PO y cliente para desbloquear features en un squad de 3 devs' },
     ],
+    context: { en: 'Recurring payments engine (monthly/quarterly/yearly subscriptions) with Stripe as gateway.', es: 'Motor de pagos recurrentes (suscripciones mensuales/trimestrales/anuales) con Stripe como pasarela.' },
+    problem: { en: 'Stripe returned a third state "processing" that the synchronous flow did not handle. No error, no charge, no alert. Affected customers received the service for free.', es: 'Stripe devolvía un tercer estado "processing" que el flujo síncrono no manejaba. Sin error, sin cobro, sin alerta. Clientes afectados recibían el servicio gratis.' },
+    solution: { en: 'Redesigned flow to wait for final-state webhook: grant access only after confirmation, force card review on failure.', es: 'Rediseñé el flujo para esperar webhook con estado final: grant solo tras confirmación, revisión de tarjeta en caso de falla.' },
+    learning: { en: 'The absence of an error is not a success. Reconciliation matters.', es: 'La ausencia de error no es éxito. La reconciliación importa.' },
   },
   {
     id: 'eventbrite',
@@ -36,6 +44,10 @@ export const experiences: Experience[] = [
       { en: 'Scaled team from 1 to 4 engineers, tripling throughput via ADRs', es: 'Escale el equipo de 1 a 4 ingenieros, triplicando throughput con ADRs' },
       { en: 'Ran A/B tests with Split.io for Canada vs. global email strategies', es: 'Ejecuté tests A/B con Split.io para estrategias de email en Canadá vs. global' },
     ],
+    context: { en: 'Notification service (push + email, ~15M newsletters/day). Replaced legacy Django/Python analytics tool with serverless AWS platform.', es: 'Servicio de notificaciones (push + email, ~15M newsletters/día). Reemplacé herramienta legacy de analytics (Django/Python) por plataforma serverless AWS.' },
+    problem: { en: 'Product owners had no campaign-level visibility. Could not tell what a newsletter actually did.', es: 'Product owners no tenían visibilidad a nivel campaña. No podían decir qué hacía realmente un newsletter.' },
+    solution: { en: 'Led initiative end-to-end: explored domain with team, wrote ADRs, defended before staff engineers group, broke work into epics/tasks. Stack: Lambda, Firehose, S3, RDS, OpenSearch. Key decision: DynamoDB for purchase confirmation emails (PK: user, GSI: user+email type) to handle Sparkpost failures via DLQ, resending only purchase emails required for event access.', es: 'Lideré iniciativa end-to-end: exploré dominio con equipo, escribí ADRs, defendí ante staff engineers, dividí trabajo en epics/tasks. Stack: Lambda, Firehose, S3, RDS, OpenSearch. Decisión clave: DynamoDB para emails de confirmación de compra (PK: usuario, GSI: usuario+tipo de email) para manejar fallas de Sparkpost vía DLQ, reenviando solo emails de compra necesarios para acceso al evento.' },
+    learning: { en: 'Design before code. ADRs prevent costly rework.', es: 'Diseño antes del código. Los ADRs previenen retrabajo costoso.' },
   },
   {
     id: 'mercado-libre',
@@ -48,6 +60,10 @@ export const experiences: Experience[] = [
       { en: 'Saved ~$1M USD/week by reducing error telemetry from 2.5PB to 0.4GB', es: 'Ahorre ~$1M USD/semana reduciendo telemetría de errores de 2.5PB a 0.4GB' },
       { en: 'Migrated services with Terraform IaC, defining ownership and contracts', es: 'Migré servicios con Terraform IaC, definiendo ownership y contratos' },
     ],
+    context: { en: 'Checkout service serving 3.6K+ req/s across 4 LATAM markets. Legacy system loaded all files in memory even when unused.', es: 'Servicio de checkout sirviendo 3.6K+ req/s en 4 mercados LATAM. Sistema legacy cargaba todos los archivos en memoria aunque no los usara.' },
+    problem: { en: 'Two issues: (1) Noisy telemetry from native apps (Android/Swift) sending 20 logs per keypress (no debounce), costing ~$1M USD/week in New Relic (~2.5PB). (2) Could not scale payment methods to other countries while maintaining SOLID/DRY.', es: 'Dos problemas: (1) Telemetría ruidosa de apps nativas (Android/Swift) enviando 20 logs por keypress (sin debounce), costando ~$1M USD/semana en New Relic (~2.5PB). (2) No podía escalar métodos de pago a otros países manteniendo SOLID/DRY.' },
+    solution: { en: 'Telemetry: fixed debounce in apps + filtered backend to log only real errors. Cost shared with native app teams. Checkout: redesigned in phases aligned with new features (no sprint delays) using Factory (factory of factories: first get payment methods by country, then instantiate based on chosen method), Builder, Visitor, Prototype patterns.', es: 'Telemetría: arreglé debounce en apps + filtré backend para loguear solo errores reales. Costo compartido con equipos de apps nativas. Checkout: rediseñé por fases alineadas con nuevos features (sin demoras de sprints) usando patrones Factory (factory de factories: primero obtener métodos de pago por país, luego instanciar según método elegido), Builder, Visitor, Prototype.' },
+    learning: { en: 'Measure before touching. $1M/week in logs taught me to question what we log and why.', es: 'Medir antes de tocar. $1M/semana en logs me enseñó a cuestionar qué logueamos y por qué.' },
   },
   {
     id: 'alkemy', company: { en: 'Alkemy', es: 'Alkemy' },

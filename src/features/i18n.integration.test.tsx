@@ -18,7 +18,7 @@ it('updates experience, projects, stack, metrics and CV when language and domain
   expect(screen.getByText('25 puntos → <1 semana')).toBeTruthy();
   expect(screen.getByText('1-2/día → 1-2/mes')).toBeTruthy();
   expect(screen.getByRole('heading', { name: 'Producto & Experimentación' })).toBeTruthy();
-  expect(screen.getByText('15M eventos/día')).toBeTruthy();
+  expect(screen.getByText('— 15M eventos/día')).toBeTruthy();
   const decisions = screen.getByRole('region', { name: 'Plataforma de Analítica Serverless: Decisiones' });
   fireEvent.click(within(decisions).getByRole('button', { name: 'Fan-out asíncrono vía SQS' }));
   expect(within(decisions).getByText('Desacoplé ingesta de procesamiento vía SQS, sosteniendo 15M de eventos de newsletter/día con semántica de retry.')).toBeTruthy();

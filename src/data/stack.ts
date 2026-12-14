@@ -51,8 +51,8 @@ export const stack: StackGroup[] = [
       { ...name('A/B testing (Split.io)'), note: { en: 'A/B testing (Split.io)', es: 'testing A/B con Split.io' } },
       name('Feature flags'),
       { ...name('CRO concepts'), note: { en: 'CRO concepts', es: 'conceptos de CRO' } },
-      { ...name('product metrics'), note: { en: 'product metrics', es: 'métricas de producto' } },
-      { ...name('data-informed decisions'), note: { en: 'data-informed decisions', es: 'decisiones basadas en datos' } },
+      { ...name('Product metrics'), note: { en: 'Product metrics', es: 'Métricas de producto' } },
+      { ...name('Data-informed decisions'), note: { en: 'Data-informed decisions', es: 'Decisiones basadas en datos' } },
     ],
   },
 ];

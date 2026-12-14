@@ -23,8 +23,8 @@ export function StackSection({ lang = 'en', t = (key) => dictionary[lang][key] }
                 {items.map(({ name, note }) => (
                   <li key={name.en}>
                     <Badge>
-                      <span lang="en">{name[lang]}</span>
-                      {note && note[lang] !== name[lang] && <span className="ml-2 text-foreground">{note[lang]}</span>}
+                      <span lang="en" className="text-foreground">{name[lang]}</span>
+                      {note && note[lang] !== name[lang] && <span className="text-foreground-muted"> — {note[lang]}</span>}
                     </Badge>
                   </li>
                 ))}

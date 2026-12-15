@@ -2,7 +2,7 @@
 
 [LinkedIn](https://linkedin.com/in/ariel-ruiz) · [GitHub](https://github.com/soyarielruiz) · [Email](mailto:soyarielruiz@gmail.com)
 
-Portfolio + AI harness. Live: https://arielruiz.dev (placeholder until domain)
+Portfolio + AI harness. Live: https://arielruiz.ar/
 
 ## What this repo is
 

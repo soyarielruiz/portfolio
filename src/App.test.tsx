@@ -13,11 +13,11 @@ it('updates the timeline and CV together when a domain is selected', () => {
   render(<App />);
   const header = within(screen.getByRole('banner'));
 
-  for (const experience of experiences) {
+  for (const experience of experiences.filter((item) => item.tags.includes('platform'))) {
     expect(screen.getByRole('heading', { name: experience.company.en })).toBeTruthy();
   }
-  expect(screen.getByRole('button', { name: 'All' }).getAttribute('aria-pressed')).toBe('true');
-  expect(header.getByRole('link', { name: 'Download CV' }).getAttribute('href')).toBe(getCvPath('all', 'en'));
+  expect(screen.getByRole('button', { name: 'Platform' }).getAttribute('aria-pressed')).toBe('true');
+  expect(header.getByRole('link', { name: 'Download CV' }).getAttribute('href')).toBe(getCvPath('platform', 'en'));
 
   fireEvent.click(screen.getByRole('button', { name: 'AI/Agentic' }));
 
@@ -49,7 +49,7 @@ it('language toggle changes UI labels from EN to ES', async () => {
   expect(screen.getByRole('button', { name: 'Plataforma' })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Producto/Ecommerce' })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Liderazgo' })).toBeTruthy();
-  expect(screen.getByRole('button', { name: 'Todos' }).getAttribute('aria-pressed')).toBe('true');
+  expect(screen.getByRole('button', { name: 'Plataforma' }).getAttribute('aria-pressed')).toBe('true');
   expect(screen.getByRole('heading', { name: 'Experiencia' })).toBeTruthy();
   expect(await screen.findByRole('heading', { name: 'Cómo trabajo' })).toBeTruthy();
   expect(screen.getAllByText('Contribuciones clave').length).toBeGreaterThan(0);
